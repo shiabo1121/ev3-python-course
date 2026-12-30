@@ -1,0 +1,12 @@
+packages:
+  - app
+
+# 兼容 Windows 和 macOS 共用的 exFAT 外接盘。
+nodeLinker: hoisted
+
+
+# 将仍然固定在旧补丁版本的间接依赖限制在同一主版本内。
+overrides:
+  "source-map-js@<1.2.2": "^1.2.2"
+  "semver@>=6 <6.3.2": "^6.3.2"
+  "postcss-selector-parser@>=6 <6.1.6": "^6.1.6"

@@ -1,0 +1,29 @@
+# Local credentials, dependencies and build artifacts
+.env
+.env.*
+!.env.example
+.envrc
+*.local
+.npmrc
+*.key
+*.pem
+node_modules/
+node_modules.*-backup/
+dist/
+dist-ssr/
+coverage/
+playwright-report/
+test-results/
+.playwright-mcp/
+release/
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+
+# Files from editors, macOS and shared drives
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/

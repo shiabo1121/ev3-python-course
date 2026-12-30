@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp3 binary
+*.mp4 binary
+/start.sh text eol=lf
+/start.command text eol=lf
+/start.bat text eol=crlf

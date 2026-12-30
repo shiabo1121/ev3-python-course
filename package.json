@@ -1,0 +1,22 @@
+{
+  "name": "ev3-python-course",
+  "private": true,
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "install:app": "pnpm --dir app install",
+    "start": "node app/scripts/ensure-dev-dependencies.mjs && pnpm --dir app dev --open --strictPort",
+    "dev": "pnpm --dir app dev",
+    "build": "pnpm --dir app build",
+    "lint": "pnpm --dir app lint",
+    "validate": "pnpm --dir app validate",
+    "test": "pnpm --dir app test",
+    "test:e2e": "pnpm --dir app test:e2e",
+    "check": "pnpm --dir app check",
+    "check:all": "pnpm check && pnpm test:e2e",
+    "generate:audio": "pnpm --dir app generate:audio"
+  }
+}
