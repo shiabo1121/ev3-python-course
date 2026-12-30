@@ -1,5 +1,3 @@
-import ReadAloud from "@/components/ReadAloud";
-import { stopReading } from "@/components/reading";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { lessons } from "@/data/lessons";
 import AudioPlayer from "@/components/AudioPlayer";
@@ -86,9 +84,7 @@ export default function LessonDetailPage() {
     },
   ];
 
-  const audioPlayer = lesson.audio
-    ? <AudioPlayer src={lesson.audio} title={`听讲解 · ${lesson.title}`} />
-    : <ReadAloud label="朗读完整讲解" text={[lesson.introScript, lesson.demoScript, lesson.practiceScript, lesson.summaryScript].join("\n")} />;
+  const audioPlayer = <AudioPlayer src={lesson.audio} title={`听米吴说 · ${lesson.title}`} />;
   const progressActions = (
     <section className="print-hide mb-8 flex flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
       <div>
@@ -140,7 +136,7 @@ export default function LessonDetailPage() {
 
       <div key={lesson.id} className="mx-auto max-w-6xl px-4 pb-8 pt-2 sm:px-6 lg:px-8">
         <header className="mb-8 hidden border-b-2 border-gray-900 pb-4 print:block">
-          <p className="text-sm text-gray-500">机器人实验室 · 第{lesson.id}课</p>
+          <p className="text-sm text-gray-500">米吴科学冒险 · 第{lesson.id}课</p>
           <h1 className="mt-1 text-3xl font-bold text-gray-950">{lesson.title}</h1>
           <p className="mt-1 text-gray-600">{lesson.subtitle} · {lesson.duration}</p>
         </header>
@@ -154,8 +150,8 @@ export default function LessonDetailPage() {
             <button type="button" className="min-h-11 rounded-xl bg-[#172444] px-4 font-bold text-white" onClick={retry}>重新加载课件</button>
           </div>
         )}
-        <section className="hidden print:block" aria-label={isFirstLesson ? "亲子实验任务" : "纸面实验任务"}>
-          <h2 className="text-xl font-bold text-[#172444]">亲子实验任务</h2>
+        <section className="hidden print:block" aria-label={isFirstLesson ? "米吴的实验任务" : "纸面实验任务"}>
+          <h2 className="text-xl font-bold text-[#172444]">米吴的实验任务</h2>
           <p className="mt-2 max-w-3xl text-base leading-relaxed text-slate-800 md:text-lg">
             {lesson.studentHandout.taskGoal}
           </p>
@@ -165,25 +161,22 @@ export default function LessonDetailPage() {
         {experience && (
           <LessonNarration
             narration={experience.narration}
-            lesson={lesson}
+            title={lesson.title}
             watchNote="演示会讲出观察结果。做完预测和比较，再选一幕看。"
           />
         )}
 
         {isFirstLesson ? (
           <details className="print-hide group mb-8 rounded-2xl border border-amber-200 bg-white" onToggle={(event) => {
-            if (!event.currentTarget.open) {
-              stopReading();
-              event.currentTarget.querySelector("audio")?.pause();
-            }
+            if (!event.currentTarget.open) event.currentTarget.querySelector("audio")?.pause();
           }}>
             <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold text-[#172444] hover:bg-amber-50 [&::-webkit-details-marker]:hidden">
               <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-              讲解和任务资料
+              完整旁白和任务资料
               <ChevronDown className="ml-auto h-4 w-4 shrink-0 group-open:rotate-180" aria-hidden="true" />
             </summary>
             <div className="space-y-4 px-4 pb-4">
-              <p className="text-sm leading-relaxed text-slate-700">完整讲解会揭晓两条信号的顺序，适合在第 3 幕换卡后阅读。</p>
+              <p className="text-sm leading-relaxed text-slate-700">旁白会说出两条信号的顺序，适合在第 3 幕换卡之后播放。</p>
               {audioPlayer}
               <div className="flex flex-wrap gap-2">
                 {[
@@ -204,18 +197,15 @@ export default function LessonDetailPage() {
           </details>
         ) : (
           <details className="print-hide group mb-8 rounded-2xl border border-amber-200 bg-white" onToggle={(event) => {
-            if (!event.currentTarget.open) {
-              stopReading();
-              event.currentTarget.querySelector("audio")?.pause();
-            }
+            if (!event.currentTarget.open) event.currentTarget.querySelector("audio")?.pause();
           }}>
             <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold text-[#172444] hover:bg-amber-50 [&::-webkit-details-marker]:hidden">
               <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-              讲解和任务资料
+              完整旁白和任务资料
               <ChevronDown className="ml-auto h-4 w-4 shrink-0 group-open:rotate-180" aria-hidden="true" />
             </summary>
             <div className="space-y-4 px-4 pb-4">
-              <p className="text-sm text-slate-700">动手比较后可以读下面的教师旁白稿。运行参考程序前，请教师核对端口、参数和安全条件。</p>
+              <p className="text-sm text-slate-700">旁白适合在动手比较后收听。运行参考程序前，请教师核对端口、参数和安全条件。</p>
               {audioPlayer}
               <a className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-amber-200 bg-white px-3 text-sm font-semibold text-[#172444] hover:border-amber-500"
                 href={`data:text/x-python;charset=utf-8,${encodeURIComponent(lesson.fullCode)}`} download={`lesson${lesson.id}.py`}>
@@ -358,7 +348,7 @@ export default function LessonDetailPage() {
         <section className="print-hide mb-10" aria-labelledby="narration-title">
           <h2 id="narration-title" className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
             <MessageCircle className="w-5 h-5 text-blue-600" />
-            教师旁白稿
+            米吴旁白稿
           </h2>
 
           <div className="space-y-4">

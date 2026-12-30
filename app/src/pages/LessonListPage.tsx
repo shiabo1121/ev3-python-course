@@ -74,7 +74,7 @@ export default function LessonListPage() {
             <div>
               <h1 className="text-2xl md:text-3xl font-bold text-gray-900">课程目录</h1>
               <p className="text-sm text-gray-500 mt-0.5">
-                和老师、队长从秘密信号开始，一站一站做实验。
+                和米吴、原子小象从秘密信号开始，一站一站做实验。
               </p>
             </div>
           </div>

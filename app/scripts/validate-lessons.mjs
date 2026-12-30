@@ -1,84 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
+import { parseLesson } from "./lesson-source.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const workspaceRoot = path.dirname(projectRoot);
 const lessonDirectory = path.join(projectRoot, "src/data/lessons");
 const reportPath = path.join(workspaceRoot, "report.md");
-
-function parseLesson(filePath) {
-  const sourceText = fs.readFileSync(filePath, "utf8");
-  const sourceFile = ts.createSourceFile(filePath, sourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
-  let lessonObject;
-  let comicObject;
-  let narrationObject;
-
-  function visit(node) {
-    if (ts.isVariableDeclaration(node) && node.initializer) {
-      const name = node.name.getText(sourceFile);
-      const initializer = ts.isSatisfiesExpression(node.initializer) || ts.isAsExpression(node.initializer)
-        ? node.initializer.expression : node.initializer;
-      if (ts.isObjectLiteralExpression(initializer)) {
-        if (/^lesson\d{2}$/.test(name)) lessonObject = initializer;
-        if (name === "lesson01Comic") comicObject = initializer;
-        if (name === "lesson01Narration") narrationObject = initializer;
-      }
-    }
-    ts.forEachChild(node, visit);
-  }
-  visit(sourceFile);
-  if (!lessonObject) throw new Error(`无法读取课程对象：${path.basename(filePath)}`);
-
-  const property = (object, name) => object?.properties.find((item) =>
-    ts.isPropertyAssignment(item) && item.name.getText(sourceFile).replace(/["']/g, "") === name,
-  )?.initializer;
-  const scalar = (node) => {
-    if (!node) return undefined;
-    if (ts.isNumericLiteral(node)) return Number(node.text);
-    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
-    return undefined;
-  };
-  const stringArray = (node) => ts.isArrayLiteralExpression(node)
-    ? node.elements.map(scalar).filter((value) => typeof value === "string" && value.length > 0)
-    : [];
-
-  const experience = property(lessonObject, "experience");
-  const stages = property(experience, "stages");
-  const panels = comicObject
-    ? ["opening", "ending"].map((name) => property(comicObject, name))
-    : [
-        property(experience, "opening"),
-        ...(stages && ts.isArrayLiteralExpression(stages)
-          ? stages.elements.map((stage) => property(stage, "comic")).filter(Boolean)
-          : []),
-      ];
-  const narration = narrationObject ?? property(experience, "narration");
-  const chapters = property(narration, "chapters");
-  const media = property(narration, "media");
-  const narrationAssets = media
-    ? ["video", "captions", "poster"].map((name) => scalar(property(media, name)))
-    : [];
-  const panelImages = panels.map((panel) => scalar(property(panel, "image")));
-  const panelAudio = panels.map((panel) => scalar(property(panel, "audio")));
-
-  return {
-    filePath,
-    id: scalar(property(lessonObject, "id")),
-    title: scalar(property(lessonObject, "title")),
-    image: scalar(property(lessonObject, "image")),
-    images: stringArray(property(lessonObject, "images")),
-    audio: scalar(property(lessonObject, "audio")),
-    panelImages,
-    panelAudio,
-    narrationAssets,
-    validNarration: chapters && ts.isArrayLiteralExpression(chapters) && chapters.elements.length === 4 &&
-      chapters.elements.every((chapter) => scalar(property(chapter, "title"))?.trim()) &&
-      ["introScript", "demoScript", "practiceScript", "summaryScript"].every((name) => scalar(property(lessonObject, name))?.trim()),
-    source: lessonObject.getText(sourceFile),
-  };
-}
 
 const lessonFiles = fs.readdirSync(lessonDirectory)
   .filter((file) => /^lesson-\d{2}\.ts$/.test(file))
@@ -123,14 +51,18 @@ for (const lesson of lessons) {
   if (reportTitles.get(lesson.id) !== lesson.title) {
     errors.push(`第 ${lesson.id} 课标题与 report.md 不一致：${lesson.title} / ${reportTitles.get(lesson.id) ?? "缺失"}`);
   }
-  if (lesson.panelImages.length !== 2 || lesson.panelImages.some((image) => !image) || new Set(lesson.panelImages).size !== 2) {
-    errors.push(`第 ${lesson.id} 课需要独立的开场图解和任务图解`);
+  const comicAssets = lesson.panels.flatMap((panel) => [panel.image, panel.audio]);
+  if (lesson.panels.length !== 2 || !comicAssets.every(Boolean) || new Set(comicAssets).size !== 4 ||
+    !lesson.panels.every((panel) => panel.speech?.trim())) {
+    errors.push(`第 ${lesson.id} 课的两格漫画均需对白、独立图片和短音频`);
   }
-  if (!lesson.validNarration || !lesson.narrationAssets.every(Boolean)) {
-    errors.push(`第 ${lesson.id} 课需要四段讲解，配置视频时还需提供字幕和封面`);
+  if (!lesson.narrationAssets.every(Boolean) || !lesson.audio || !lesson.scripts.every((line) => line?.trim()) ||
+    lesson.starts.length !== 4 || lesson.starts[0] !== 0 ||
+    !lesson.starts.every((start, i) => Number.isFinite(start) && (i === 0 || start > lesson.starts[i - 1]))) {
+    errors.push(`第 ${lesson.id} 课需要四段旁白稿、MP3、视频、字幕、封面和四个递增的分段时间点`);
   }
   for (const asset of new Set([
-    lesson.image, ...lesson.images, lesson.audio, ...lesson.panelImages, ...lesson.panelAudio, ...lesson.narrationAssets,
+    lesson.image, ...lesson.images, lesson.audio, ...comicAssets, ...lesson.narrationAssets,
   ].filter(Boolean))) {
     if (!/^(images|audio|video)\//.test(asset) || asset.includes("\\") || asset.split("/").includes("..")) {
       errors.push(`第 ${lesson.id} 课资源必须使用 public 内的相对路径：${asset}`);
@@ -139,8 +71,16 @@ for (const lesson of lessons) {
     const file = path.join(projectRoot, "public", asset);
     if (!fs.existsSync(file) || fs.statSync(file).size === 0) {
       errors.push(`第 ${lesson.id} 课资源不存在：${asset}`);
-    } else if (asset.endsWith(".vtt") && !fs.readFileSync(file, "utf8").startsWith("WEBVTT\n")) {
-      errors.push(`第 ${lesson.id} 课字幕格式错误：${asset}`);
+    } else if (asset.endsWith(".vtt")) {
+      const vtt = fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n");
+      const cues = vtt.trim().split(/\n\n+/).slice(1);
+      if (!vtt.startsWith("WEBVTT\n") || !cues.length || cues.some((cue) => !cue.includes(" --> "))) {
+        errors.push(`第 ${lesson.id} 课字幕格式错误：${asset}`);
+      }
+      const text = cues.map((cue) => cue.split("\n").slice(1).join("")).join("");
+      if (text.replace(/\s/g, "") !== lesson.scripts.join("").replace(/\s/g, "")) {
+        errors.push(`第 ${lesson.id} 课字幕与四段讲稿不一致，请核对配音和字幕。`);
+      }
     }
   }
   for (const marker of semanticMarkers.get(lesson.id) ?? []) {
@@ -169,7 +109,11 @@ for (const [original, download] of pilotFiles) {
   }
 }
 if (!lessonOne.includes('activityFormat: "worksheet"')) errors.push("第 1 课必须包含信号实验记录");
-if (!fs.existsSync(path.join(projectRoot, "public/images/hero.svg"))) errors.push("首页缺少主图");
+for (const file of ["hero.webp", "miwu-turnaround.png", "elephant-turnaround.png"]) {
+  if (!fs.statSync(path.join(projectRoot, "public/images/miwu", file), { throwIfNoEntry: false })?.size) {
+    errors.push(`米吴主题缺少图片 ${file}`);
+  }
+}
 if (!lessonNine.includes('activityFormat: "checklist"')) errors.push("第 9 课必须使用 checklist 讲义格式");
 const lessonTen = lessons.find((lesson) => lesson.id === 10)?.source ?? "";
 if (!lessonTen.includes('activityFormat: "worksheet"')) errors.push("第 10 课必须使用 worksheet 讲义格式");

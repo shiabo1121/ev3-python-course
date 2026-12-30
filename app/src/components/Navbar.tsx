@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { BookOpen, FlaskConical, Home, Menu, X } from "lucide-react";
+import { BookOpen, FlaskConical, Home, Menu, Palette, X } from "lucide-react";
 import { useState } from "react";
 
 export default function Navbar() {
@@ -9,6 +9,7 @@ export default function Navbar() {
   const navItems = [
     { path: "/", label: "首页", icon: Home },
     { path: "/lessons", label: "课程目录", icon: BookOpen },
+    { path: "/making-of", label: "创作手记", icon: Palette },
   ];
 
   const isActive = (path: string) => location.pathname === path;
@@ -24,7 +25,7 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col">
               <span className="text-base font-black leading-tight text-[#172444]">
-                机器人实验室
+                米吴科学冒险
               </span>
               <span className="text-xs leading-tight text-slate-600">EV3 · Python</span>
             </div>

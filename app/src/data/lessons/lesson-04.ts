@@ -5,15 +5,17 @@ export const lesson04 = {
     title: "弯道地图的秘密",
     subtitle: "差速转向 · 比较两只轮子怎么配合",
     duration: "35分钟",
-    image: "images/lesson-04.svg",
-    images: ["images/lesson-04.svg"],
+    image: "images/miwu/lesson-04.webp",
+    images: ["images/miwu/lesson-04.webp"],
+    audio: "audio/lesson4-intro.mp3",
     experience: {
       opening: {
         title: "前面有个拐角",
         speech: "车头怎样转向箭头？",
-        intro: "样本车到了第一个弯。老师拿来地图，请你观察车身绕哪里转。",
-        imageAlt: "路线图上，直线和弧线分别通向两个路标。",
-        image: "images/lesson-04.svg",
+        intro: "样本车到了第一个弯。米吴拿来地图，请你观察车身绕哪里转。",
+        imageAlt: "小车停在蓝色弯道前。米吴手中有一张地图。",
+        image: "images/miwu/lesson-04-comic-opening.webp",
+        audio: "audio/lesson4-comic-opening.mp3",
       },
       stages: [
         {
@@ -105,9 +107,10 @@ export const lesson04 = {
           ],
           discuss: "请观察员指着图说转动中心。上实机时由教师在围挡内用胶带测实际转角。",
           comic: {
-            image: "images/lesson-04-task.svg",
-            imageAlt: "两只车轮的箭头表示不同的转动方向。",
+            image: "images/miwu/lesson-04-comic-task.webp",
+            imageAlt: "米吴递来两张轮子卡。原子小象在蓝色弯路线旁看着两张轮子卡。",
             speech: "哪个轮子该换卡？",
+            audio: "audio/lesson4-comic-task.mp3",
           },
         },
         {
@@ -144,11 +147,14 @@ export const lesson04 = {
       ],
       observation: "让孩子用两只轮子的方向、速度与转动中心说明证据。真实转角不能从示意图得出，须在教师围挡区用胶带测量并记录接近 90° 的本组参数。",
       narration: {
+        video: "video/lesson4-narration-v2.mp4",
+        captions: "video/lesson4-narration-v2.zh.vtt",
+        poster: "images/miwu/lesson-04-narration-v2.webp",
         chapters: [
-          { stage: "导入", title: "来到地图拐角" },
-          { stage: "演示", title: "三种转弯方式" },
-          { stage: "练习", title: "用胶带测转角" },
-          { stage: "总结", title: "带转弯卡去下一站" },
+          { stage: "导入", title: "来到地图拐角", start: 0 },
+          { stage: "演示", title: "三种转弯方式", start: 14.05 },
+          { stage: "练习", title: "用胶带测转角", start: 32.25 },
+          { stage: "总结", title: "带转弯卡去下一站", start: 51.55 },
         ],
       },
     },
@@ -181,7 +187,7 @@ export const lesson04 = {
     introScript: `我带着你做的方向卡来到路口。地图上的箭头拐了个直角！两只轮子怎么配合，才能让咱们的样本车朝向箭头？你帮我猜一种办法。`,
     demoScript: `核对实机方向后，跟我看看三种走法。两个轮子往相反的方向转，车能原地转。一只停着，车就绕那一侧转。两只都往前转，一快一慢，车就走一条弯弯的线。`,
     practiceScript: `请大人确认低速模板。我们在地面围挡区试车，速度先不变，一次只改转动时间。用胶带比一比，找一个接近九十度的转弯。帮我记下方向、时间和实际转过的大约角度。`,
-    summaryScript: `你的转弯参数卡可以带去下一个路口。换了地面，还得再试。队长在地图上画了四个同样的弯，还让车回到起点。我要把同一段代码写四遍吗？`,
+    summaryScript: `你的转弯参数卡可以带去下一个路口。换了地面，还得再试。小象在地图上画了四个同样的弯，还让车回到起点。我要把同一段代码写四遍吗？`,
     studentHandout: {
       taskGoal: "帮我找到这辆车转出接近九十度的办法，把方向、时间和实测结果写进转弯参数卡。",
       syntaxPoints: [
@@ -258,7 +264,7 @@ right.stop()
 # --- 挑战任务 ---
 # 在教师确认安全后，只调整原地转向的 wait 时间
 # 最多测试三次，让转角逐渐接近90度，并把结果写进参数卡`,
-    diagramDescriptions: ["老师用地面胶带对照小车转前和转后的方向。图中路线用来理解任务，角度要实测。"],
+    diagramDescriptions: ["米吴用地面胶带对照小车转前和转后的方向。图中路线用来理解任务，角度要实测。"],
     tags: ["转向", "差速控制", "分解问题"],
     hasAI: false
   } satisfies Lesson;

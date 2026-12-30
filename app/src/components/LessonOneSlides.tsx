@@ -1,4 +1,3 @@
-import { stopReading } from "./reading";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowLeft, ArrowRight, Lightbulb, Maximize, Minimize, Monitor, Radio, Volume2 } from "lucide-react";
 import LessonOneComic from "@/components/LessonOneComic";
@@ -22,7 +21,7 @@ function SendSignal() {
       <LessonOneComic panel="ending" />
       <div className="min-w-0 space-y-3">
         <p className="text-base leading-relaxed text-slate-700 sm:text-lg">{lesson01Comic.ending.task}</p>
-        <p className="rounded-xl bg-amber-100/70 px-3 py-2 text-sm font-semibold text-amber-950 sm:text-base">例如，「灯先亮」表示收到了。「嘀声先响」表示请再发一次。</p>
+        <p className="rounded-xl bg-amber-100/70 px-3 py-2 text-sm font-semibold text-amber-950 sm:text-base">米吴举例「灯先亮」表示收到了。「嘀声先响」表示请再发一次。</p>
         <p className="text-sm leading-relaxed text-slate-700 sm:text-base">用 EV3 或纸卡时，让搭档只看或听信号。用网页模拟时，请搭档只看下方的动作格。</p>
         <div className="flex flex-wrap gap-2">
           {(["A", "B"] as const).map((signal) => (
@@ -74,7 +73,7 @@ function ExitQuestion() {
 
   return (
     <div className="max-w-2xl space-y-4">
-      <p className="text-lg leading-relaxed text-slate-700 sm:text-xl">回声站只有「短嘀」和「长嘀」两张动作卡。想让队长先听到长嘀，哪张卡放第一？</p>
+      <p className="text-lg leading-relaxed text-slate-700 sm:text-xl">回声站只有「短嘀」和「长嘀」两张动作卡。想让小象先听到长嘀，哪张卡放第一？</p>
       <div className="grid max-w-md grid-cols-2 gap-3" role="group" aria-label="选第一张卡">
         {(["短嘀", "长嘀"] as const).map((sound) => (
           <button key={sound} type="button" onClick={() => setChoice(sound)} aria-pressed={choice === sound} className={`${secondaryButton} flex items-center justify-center gap-2 aria-pressed:border-blue-700 aria-pressed:bg-blue-100`}>
@@ -82,16 +81,16 @@ function ExitQuestion() {
           </button>
         ))}
       </div>
-      <p className="font-bold text-[#172444]">说一说「我把___放第一，所以队长先听到___。」</p>
+      <p className="font-bold text-[#172444]">说一说「我把___放第一，所以小象先听到___。」</p>
       {choice && (
         <div role="status" className="space-y-2 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 leading-relaxed text-blue-950">
           {choice === "长嘀" ? (
             <>
-              <p className="font-bold">长嘀排第一，队长就会先听到长嘀。</p>
+              <p className="font-bold">长嘀排第一，小象就会先听到长嘀。</p>
               <p>{lesson01Comic.ending.next}</p>
             </>
           ) : (
-            <p>如果短嘀排第一，队长就会先听到短嘀。试着换一张卡。</p>
+            <p>如果短嘀排第一，小象就会先听到短嘀。试着换一张卡。</p>
           )}
         </div>
       )}
@@ -130,7 +129,6 @@ export default function LessonOneSlides() {
 
   function turnPage(direction: -1 | 1) {
     if (direction === -1 ? slide === 0 : !mayAdvance) return;
-    stopReading();
     deck.current?.querySelector("audio")?.pause();
     setSlide(slide + direction);
   }
@@ -153,7 +151,7 @@ export default function LessonOneSlides() {
   }
 
   return (
-    <section ref={deck} onKeyDown={handleKeys} aria-label="亲子实验任务" className="group/deck print-hide mb-4 flex flex-col overflow-hidden rounded-3xl border border-amber-200 bg-[#fffcf4] shadow-sm [&:fullscreen]:rounded-none [&:fullscreen]:border-0">
+    <section ref={deck} onKeyDown={handleKeys} aria-label="米吴的实验任务" className="group/deck print-hide mb-4 flex flex-col overflow-hidden rounded-3xl border border-amber-200 bg-[#fffcf4] shadow-sm [&:fullscreen]:rounded-none [&:fullscreen]:border-0">
       <div role="progressbar" aria-label="课件幕数" aria-valuemin={1} aria-valuemax={timeline.length} aria-valuenow={slide + 1} className="h-1.5 shrink-0 bg-amber-100">
         <div className="h-full bg-[#e7a52c]" style={{ width: `${(slide + 1) / timeline.length * 100}%` }} />
       </div>

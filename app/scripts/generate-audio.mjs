@@ -1,174 +1,79 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-import ts from "typescript";
+import { parseArgs } from "node:util";
+import { parseLesson } from "./lesson-source.mjs";
+import { appRoot, decodeAudio, loadVoiceConfig, requestSpeech } from "./minimax.mjs";
 
-const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const lessonDirectory = path.join(projectRoot, "src/data/lessons");
-const audioDirectory = path.join(projectRoot, "public/audio");
+const { values } = parseArgs({ options: {
+  lesson: { type: "string" },
+  part: { type: "string", default: "intro" },
+  "dry-run": { type: "boolean" },
+  write: { type: "boolean" },
+} });
 
-const envFile = path.join(projectRoot, ".env");
-if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
-
-const MINIMAX_API_KEY = process.env.MINIMAX_API_KEY;
-const MINIMAX_VOICE_ID = process.env.MINIMAX_VOICE_ID || "Lively_Girl";
-const MINIMAX_API_URL = process.env.MINIMAX_API_URL || "https://api.minimaxi.com/v1/t2a_v2";
-
-const args = process.argv.slice(2);
-const lessonArg = args.find((arg) => arg.startsWith("--lesson="));
-const targetLessonId = lessonArg ? Number(lessonArg.replace("--lesson=", "")) : null;
-
-if (!MINIMAX_API_KEY) {
-  console.error("错误：请设置环境变量 MINIMAX_API_KEY");
-  console.error("示例：MINIMAX_API_KEY=sk-xxx pnpm generate:audio");
-  process.exit(1);
-}
-
-function parseLesson(filePath) {
-  const sourceText = fs.readFileSync(filePath, "utf8");
-  const sourceFile = ts.createSourceFile(filePath, sourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
-  let lessonObject;
-
-  function visit(node) {
-    if (ts.isVariableDeclaration(node) && node.name.getText(sourceFile).startsWith("lesson")) {
-      const initializer = ts.isSatisfiesExpression(node.initializer) ? node.initializer.expression : node.initializer;
-      if (ts.isObjectLiteralExpression(initializer)) lessonObject = initializer;
-    }
-    ts.forEachChild(node, visit);
+function jobsFor(id) {
+  const file = path.join(appRoot, "src/data/lessons", `lesson-${String(id).padStart(2, "0")}.ts`);
+  const lesson = parseLesson(file);
+  if (lesson.id !== id || lesson.panels.length !== 2 || !lesson.scripts.every((text) => text?.trim())) {
+    throw new Error(`请核对第 ${id} 课的课号、对白和四段讲稿`);
   }
-  visit(sourceFile);
-
-  if (!lessonObject) throw new Error(`无法读取课程对象：${path.basename(filePath)}`);
-
-  const property = (name) => lessonObject.properties.find((item) =>
-    ts.isPropertyAssignment(item) && item.name.getText(sourceFile).replace(/["']/g, "") === name,
-  )?.initializer;
-
-  const scalar = (node) => {
-    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
-    return undefined;
+  const [opening, task] = lesson.panels;
+  const jobs = {
+    opening: { file: opening.audio, text: opening.speech },
+    task: { file: task.audio, text: task.speech },
+    intro: { file: lesson.audio, text: lesson.scripts.join("<#0.6#>") },
   };
-
-  const idNode = property("id");
-  const idValue = ts.isNumericLiteral(idNode) ? Number(idNode.text) : Number(scalar(idNode));
-
-  return {
-    id: idValue,
-    title: scalar(property("title")),
-    introScript: scalar(property("introScript")),
-    demoScript: scalar(property("demoScript")),
-    practiceScript: scalar(property("practiceScript")),
-    summaryScript: scalar(property("summaryScript")),
-  };
+  return values.part === "all" ? Object.values(jobs) : [jobs[values.part]];
 }
 
-function buildSpeechText(lesson) {
-  const parts = [
-    `第 ${lesson.id} 课：${lesson.title}。`,
-    lesson.introScript,
-    lesson.demoScript,
-    lesson.practiceScript,
-    lesson.summaryScript,
-  ];
-  return parts.filter(Boolean).join("\n<#0.6#>\n");
-}
+async function main() {
+  if (!["opening", "task", "intro", "all"].includes(values.part)) throw new Error("请使用 --part=opening、task、intro 或 all");
+  if (values.lesson !== undefined && !/^(0?[1-9]|10)$/.test(values.lesson)) throw new Error("课号必须为 1 到 10");
+  const lessons = values.lesson === undefined ? Array.from({ length: 10 }, (_, i) => i + 1) : [Number(values.lesson)];
+  const jobs = lessons.flatMap(jobsFor);
+  for (const { file, text } of jobs) {
+    if (!/^audio\/lesson([1-9]|10)-(intro|comic-(opening|ending|task))\.mp3$/.test(file) ||
+        !text?.trim() || text.length > 10000) throw new Error("请检查课程音频文件名和台词长度");
+  }
+  if (new Set(jobs.map((job) => job.file)).size !== jobs.length) throw new Error("音频文件名重复");
+  if (values["dry-run"]) {
+    for (const { file, text } of jobs) console.log(file, text);
+    console.log(`共 ${jobs.length} 段，未联网，未写文件。`);
+    return;
+  }
 
-async function synthesize(text, outputPath) {
-  const response = await fetch(MINIMAX_API_URL, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${MINIMAX_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
+  loadVoiceConfig();
+  const base = path.join(appRoot, values.write ? "public" : ".generated");
+  fs.mkdirSync(path.join(base, "audio"), { recursive: true });
+  for (const { file, text } of jobs) {
+    console.log("合成", file);
+    const result = await requestSpeech(process.env.MINIMAX_API_URL || "https://api.minimax.cn/v1/t2a_v2", {
       model: "speech-2.8-turbo",
       text,
       stream: false,
       voice_setting: {
-        voice_id: MINIMAX_VOICE_ID,
-        speed: 0.95,
-        vol: 1,
-        pitch: 0,
-        emotion: "happy",
+        voice_id: process.env.MINIMAX_VOICE_ID || "male-qn-qingse",
+        speed: 0.95, vol: 1, pitch: 0, emotion: "happy",
       },
-      audio_setting: {
-        sample_rate: 32000,
-        bitrate: 128000,
-        format: "mp3",
-        channel: 1,
-      },
-      output_format: "url",
+      audio_setting: { sample_rate: 32000, bitrate: 128000, format: "mp3", channel: 1 },
+      output_format: "hex",
       language_boost: "Chinese",
-    }),
-  });
-
-  const result = await response.json();
-  if (!response.ok || result.base_resp?.status_code !== 0) {
-    throw new Error(`Minimax API 错误：${result.base_resp?.status_msg || response.statusText} (status ${response.status})`);
-  }
-
-  const audioUrl = result.data?.audio;
-  if (!audioUrl) throw new Error("Minimax 响应中未找到音频 URL");
-
-  const audioResponse = await fetch(audioUrl);
-  if (!audioResponse.ok) {
-    throw new Error(`下载音频失败：${audioResponse.status} ${audioResponse.statusText}`);
-  }
-
-  const buffer = Buffer.from(await audioResponse.arrayBuffer());
-  fs.writeFileSync(outputPath, buffer);
-}
-
-async function main() {
-  fs.mkdirSync(audioDirectory, { recursive: true });
-
-  const lessonFiles = fs.readdirSync(lessonDirectory)
-    .filter((file) => /^lesson-\d{2}\.ts$/.test(file))
-    .sort()
-    .map((file) => path.join(lessonDirectory, file));
-
-  const lessons = lessonFiles.map(parseLesson).filter((lesson) =>
-    targetLessonId === null || lesson.id === targetLessonId,
-  );
-
-  if (lessons.length === 0) {
-    console.error(`错误：找不到第 ${targetLessonId} 课`);
-    process.exit(1);
-  }
-
-  const errors = [];
-
-  for (const lesson of lessons) {
-    const outputName = `lesson${lesson.id}-intro.mp3`;
-    const outputPath = path.join(audioDirectory, outputName);
-
+    });
+    const clip = decodeAudio(result.data?.audio);
+    const dest = path.join(base, file);
+    const temp = `${dest}.${process.pid}.tmp`;
     try {
-      const text = buildSpeechText(lesson);
-      const wordCount = text.length;
-      if (wordCount > 10000) {
-        throw new Error(`文本长度 ${wordCount} 超过 Minimax 单次 10000 字符限制`);
-      }
-
-      console.log(`正在生成第 ${lesson.id} 课音频（约 ${wordCount} 字）…`);
-      await synthesize(text, outputPath);
-      console.log(`✓ 已保存：${outputPath}`);
-    } catch (error) {
-      errors.push({ id: lesson.id, error: error.message });
-      console.error(`✗ 第 ${lesson.id} 课生成失败：${error.message}`);
+      fs.writeFileSync(temp, clip, { flag: "wx" });
+      fs.renameSync(temp, dest);
+    } finally {
+      fs.rmSync(temp, { force: true });
     }
   }
-
-  if (errors.length > 0) {
-    console.error("\n生成失败的课程：");
-    errors.forEach((item) => console.error(`- 第 ${item.id} 课：${item.error}`));
-    process.exit(1);
-  }
-
-  console.log("\n全部课程音频生成完成。");
+  console.log(`共生成 ${jobs.length} 段，保存到 ${path.join(base, "audio")}。MP4 和字幕未修改。`);
 }
 
 main().catch((error) => {
-  console.error(error);
-  process.exit(1);
+  console.error(error.message);
+  process.exitCode = 1;
 });

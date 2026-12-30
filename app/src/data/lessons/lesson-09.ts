@@ -2,18 +2,20 @@ import type { Lesson } from "../lesson-schema";
 
 export const lesson09 = {
     id: 9,
-    title: "给 AI 草稿做检查",
+    title: "米吴的 AI 草稿审查",
     subtitle: "AI 协作 · 找出草稿里需要验证的地方",
     duration: "40分钟",
-    image: "images/lesson-09.svg",
-    images: ["images/lesson-09.svg"],
+    image: "images/miwu/lesson-09.webp",
+    images: ["images/miwu/lesson-09.webp"],
+    audio: "audio/lesson9-intro.mp3",
     experience: {
       opening: {
         title: "先看纸上的草稿",
         speech: "草稿里，车在哪里停？",
-        intro: "队长带来一份巡逻车草稿。老师请你先在纸上找证据。",
-        imageAlt: "巡逻程序草稿旁有一只检查用的放大镜。",
-        image: "images/lesson-09.svg",
+        intro: "小象带来一份巡逻车草稿。米吴请你先在纸上找证据。",
+        imageAlt: "米吴和原子小象在纸上查草稿，样本车停在旁边。",
+        image: "images/miwu/lesson-09-comic-opening.webp",
+        audio: "audio/lesson9-comic-opening.mp3",
       },
       stages: [
         {
@@ -87,9 +89,10 @@ export const lesson09 = {
           discuss: "让搭档指出证据在哪个数字，再口头说一件仍要交给教师检查的事。",
           draft: "for i in range(2):\n    ev3.speaker.beep(500, 300)",
           comic: {
-            image: "images/lesson-09-task.svg",
-            imageAlt: "三行代码旁的检查框提醒我们逐行核对。",
+            image: "images/miwu/lesson-09-comic-task.webp",
+            imageAlt: "米吴递过纸面草稿。原子小象在旁边看着桌上的检查单。",
             speech: "你能指出改动的证据吗？",
+            audio: "audio/lesson9-comic-task.mp3",
           },
         },
         {
@@ -127,11 +130,14 @@ export const lesson09 = {
       ],
       observation: "能逐行指出草稿遗漏的停止指令，按新任务修正有限次数，并说明教师批准与实机验证的理由。AI 草稿每份都重审。",
       narration: {
+        video: "video/lesson9-narration-v2.mp4",
+        captions: "video/lesson9-narration-v2.zh.vtt",
+        poster: "images/miwu/lesson-09-narration-v2.webp",
         chapters: [
-          { stage: "导入", title: "队长拿来纸面草稿" },
-          { stage: "演示", title: "用清单找证据" },
-          { stage: "练习", title: "搭档先复核" },
-          { stage: "总结", title: "记下修改和待验证事项" },
+          { stage: "导入", title: "小象拿来纸面草稿", start: 0 },
+          { stage: "演示", title: "用清单找证据", start: 15 },
+          { stage: "练习", title: "搭档先复核", start: 32.8 },
+          { stage: "总结", title: "记下修改和待验证事项", start: 55.1 },
         ],
       },
     },
@@ -162,7 +168,7 @@ export const lesson09 = {
     },
     safetyChecklist: ["只使用学校批准、由教师管理的AI账号和平台。", "不向AI输入姓名、学校、照片、联系方式、密码或其他个人信息。", "AI代码先纸面审查，再由教师确认端口、有限循环、停止命令和低速参数。"],
     realDeviceVerification: { status: "required", note: "AI输出每次都可能不同；每份代码都必须重新审查并单独完成实机安全验证。" },
-    introScript: `这是队长拿来的巡逻车草稿。我找到起步的那一行了，可找了两遍，也没看见车在哪里停。请先别按运行。你能当我的检查员，在纸上找证据吗？`,
+    introScript: `这是小象拿来的巡逻车草稿。我找到起步的那一行了，可找了两遍，也没看见车在哪里停。请先别按运行。你能当我的检查员，在纸上找证据吗？`,
     demoScript: `如果请 AI 帮我写草稿，我会说清任务、硬件、步骤和安全限制。拿到草稿后，跟我圈出要导入的东西、端口、速度、循环次数和停止命令。少了哪一项？`,
     practiceScript: `先在老师给的纸面草稿上圈一处问题，告诉我为什么要改。拓展时只用老师管理的账号。不向AI输入姓名、学校、照片、联系方式、密码或其他个人信息。请搭档复核，再由大人批准并低速实机验证。`,
     summaryScript: `把你圈出的证据和改法记下来，再写一件得用真车核对的事。实验展要开门了，我给你留了一个展示位。你想让观众猜信号、看小车走路线，还是看机械臂表演？`,
@@ -216,7 +222,7 @@ from pybricks.hubs import EV3Brick
 from pybricks.parameters import Color
 from pybricks.tools import wait
 
-# 任务：给队长发送两段声光信号（不使用电机）
+# 任务：给原子小象发送两段声光信号（不使用电机）
 # AI草稿曾漏掉Color导入，且没有写清等待时间。
 # 下面是一份参考修订。由教师检查并批准后再下载。
 
@@ -240,7 +246,7 @@ ev3.light.off()
 # [✓] 不使用电机，没有持续运动和无限循环
 # [✓] 每一行都能解释
 # [ ] 仍需在EV3实机确认声音、灯光和屏幕效果`,
-    diagramDescriptions: ["两位搭档先在纸上检查草稿。检查或网页预览都不能代替真实 EV3 的安全验证。"],
+    diagramDescriptions: ["米吴和原子小象先在纸上检查草稿。检查或网页预览都不能代替真实 EV3 的安全验证。"],
     tags: ["AI", "人机协作", "代码审查"],
     hasAI: true,
     isAIFocus: true

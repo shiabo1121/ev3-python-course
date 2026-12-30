@@ -5,7 +5,7 @@ export default function LessonOneNarration() {
   return (
     <LessonNarration
       narration={lesson01Narration}
-      lesson={lesson01}
+      title={lesson01.title}
       watchNote="演示会说出 A、B 的顺序。先完成预测和换卡，再来看。"
     />
   );

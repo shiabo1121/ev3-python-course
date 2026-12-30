@@ -1,4 +1,3 @@
-import { stopReading } from "./reading";
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, ChevronRight, CircleStop,
@@ -279,7 +278,6 @@ export default function LessonSlides({ experience }: { experience: LessonExperie
 
   function turnPage(direction: -1 | 1) {
     if (direction === -1 ? slide === 0 : !mayAdvance) return;
-    stopReading();
     deck.current?.querySelectorAll("audio").forEach((audio) => audio.pause());
     body.current?.scrollTo?.(0, 0);
     setSlide(slide + direction);
@@ -307,7 +305,7 @@ export default function LessonSlides({ experience }: { experience: LessonExperie
   }
 
   return (
-    <section ref={deck} onKeyDown={handleKeys} aria-label="亲子实验任务" className="group/deck print-hide mb-4 flex flex-col overflow-hidden rounded-3xl border border-amber-200 bg-[#fffcf4] shadow-sm [&:fullscreen]:rounded-none [&:fullscreen]:border-0">
+    <section ref={deck} onKeyDown={handleKeys} aria-label="米吴的实验任务" className="group/deck print-hide mb-4 flex flex-col overflow-hidden rounded-3xl border border-amber-200 bg-[#fffcf4] shadow-sm [&:fullscreen]:rounded-none [&:fullscreen]:border-0">
       <progress className="sr-only" aria-label="课件幕数" value={slide + 1} max={total} />
       <div ref={body} className="min-h-0 flex-1 group-[:fullscreen]/deck:overflow-y-auto">
         <div className="mx-auto max-w-6xl space-y-3 px-3 py-3 sm:px-6">

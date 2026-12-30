@@ -1,18 +1,35 @@
-# 机器人实验室 · EV3 Python 亲子实验课
+# 米吴科学冒险 · EV3 Python 亲子实验课
 
 [![CI](https://github.com/shiabo1121/ev3-python-course/actions/workflows/ci.yml/badge.svg)](https://github.com/shiabo1121/ev3-python-course/actions/workflows/ci.yml)
 
-两条消息最后都显示 `OK`，怎么知道哪一条是「收到了」？孩子先猜亮灯和发声的顺序，再换两张动作卡，和搭档设计自己的暗号。
+**米吴收到原子小象的两条秘密信号，结尾都写着 OK。哪一条表示「收到了」？** 孩子把亮灯和发声两张卡交换一下，就能给米吴设计一套自己的暗号。
 
-这套中文课程面向小学低年级学生、家长和老师。10 节实验使用 LEGO MINDSTORMS EV3 和 Pybricks MicroPython，从第一条声光消息开始，逐步学会让小车转弯、控制机械臂，最后办一场机器人实验展。
+![米吴和原子小象在实验台前观察 EV3，下面是前三课的实验任务](docs/preview.png)
 
-![首页和前三课的实验图解](docs/preview.png)
+跟着米吴从第一条声光信号出发，去回声站、开样本车、控制机械臂，最后邀请搭档参加原子小象实验展。这是面向小学低年级孩子、家长和老师的 10 节中文 LEGO MINDSTORMS EV3 与 Pybricks MicroPython 实验课。仓库随附 **20 格有声漫画、30 段配音、10 部四幕旁白视频和中文字幕**。
+
+[先听米吴提问](app/public/audio/lesson1-comic-opening.mp3) · [观看第 1 课旁白视频](app/public/video/lesson1-narration.mp4) · [角色、漫画与声音制作教程](docs/design/MAKING-OF.md)
+
+## 米吴是怎样走进漫画的？
+
+| 米吴提出问题 | 把任务交给孩子 |
+| --- | --- |
+| ![样本车到了终点，样本还在起点](app/public/images/miwu/lesson-07-comic-opening.webp) | ![米吴递上动作卡，原子小象在围挡旁观察](app/public/images/miwu/lesson-07-comic-task.webp) |
+| [听「车到了，样本去哪儿了？」](app/public/audio/lesson7-comic-opening.mp3) | [听「搭档漏做了哪一步？」](app/public/audio/lesson7-comic-task.mp3) |
+
+第 7 课的第一幅画里，车已经到达蓝色交付区，黄色样本却留在了起点。孩子先找出这个矛盾，再把「取起、前进、放下」排成动作卡，最后翻到卡片背面看 Python 函数。
+
+想自己制作一课，可以在网站导航打开「创作手记」，也可以从下列材料直接开始。
+
+1. **定角色。** 对照[米吴三视图](app/public/images/miwu/miwu-turnaround.png)和[原子小象三视图](app/public/images/miwu/elephant-turnaround.png)，保持服装、耳饰和小象的外形一致。
+2. **画两格。** [制作教程](docs/design/MAKING-OF.md)用回声站示范构图、气泡和局部修图。[逐课分镜](docs/design/PROMPTS.md)列出第 3 至第 10 课的场景和对白。
+3. **做配音。** 用文字设计新音色、选择系统音色或接入已获授权的复刻音色。先听两句对白，再合成完整旁白，最后按录音校准四幕字幕。见[音色与配音工具](app/README.md)。
 
 ## 先试 15 分钟
 
 打开[第一课教案](docs/pilots/lesson-01/README.md)，打印 [A4 任务卡](docs/pilots/lesson-01/task-card.pdf)。没有 EV3 也可以剪下动作卡，一个人发信号，另一个人猜。准备好主机后，再由成人试跑[程序 A](docs/pilots/lesson-01/signal-a/main.py) 和[程序 B](docs/pilots/lesson-01/signal-b/main.py)。
 
-网页提供实验图解、互动预测、代码卡、四段讲解、可打印讲义和 Python 示例下载。支持全屏、键盘左右键和触屏。设备提供本地简体中文语音时可以点按朗读。完成进度保存在当前浏览器，清除站点数据会清除进度。
+课堂上可以全屏演示，用键盘或触屏翻页。先播放漫画短句，等孩子自己猜过、换过卡，再点开分段视频。学生讲义可以打印，Python 示例可以下载。完成进度保存在当前浏览器，清除站点数据会清除进度。
 
 > 网页里的动作和声音是教学示意。网页只解析部分指令，不执行 Python，也不连接 EV3。使用真机前，请成人核对接线、端口、轮向、音量、机械限位和停止方式。移动实验要在地面围挡内低速、短时试跑。
 
@@ -31,11 +48,18 @@ pnpm dev
 
 首次安装好 Node.js 和 pnpm 后，也可以直接运行 `pnpm start`。Windows 可双击 `start.bat`，macOS 可运行 `sh start.sh` 或双击 `start.command`。启动器会在依赖缺失或平台不匹配时按锁文件安装依赖并打开浏览器。
 
+打开[创作手记](http://localhost:3000/#/making-of)可查看三视图、复制提示词和对照试听成品。安装依赖后，以下两条命令可以离线查看音色设计稿和第 2 课的全部台词，无需 API 密钥。
+
+```sh
+pnpm design:voice --dry-run
+pnpm generate:audio --lesson=2 --part=all --dry-run
+```
+
 ## 课程路线
 
 | 课次 | 实验 | 孩子要解决的问题 |
 | --- | --- | --- |
-| 01 | [机器人的秘密信号](app/src/data/lessons/lesson-01.ts) | 交换两个动作，消息怎么变了？ |
+| 01 | [原子小象的秘密信号](app/src/data/lessons/lesson-01.ts) | 交换两个动作，消息怎么变了？ |
 | 02 | [回声站的声音密码](app/src/data/lessons/lesson-02.ts) | 哪个数字改变音高，哪个改变时长？ |
 | 03 | [样本车去哪儿](app/src/data/lessons/lesson-03.ts) | 正负数和等待时间怎样影响移动？ |
 | 04 | [弯道地图的秘密](app/src/data/lessons/lesson-04.ts) | 左右轮怎样配合才能转弯？ |
@@ -43,8 +67,8 @@ pnpm dev
 | 06 | [机械臂的角度刻度](app/src/data/lessons/lesson-06.ts) | 从哪儿开始量角度？ |
 | 07 | [把样本送到实验室](app/src/data/lessons/lesson-07.ts) | 怎样把几个动作写成可复用的函数？ |
 | 08 | [骰子决定的机械舞](app/src/data/lessons/lesson-08.ts) | 不同点数怎样选出不同舞步？ |
-| 09 | [给 AI 草稿做检查](app/src/data/lessons/lesson-09.ts) | 纸上的程序什么时候停？ |
-| 10 | [机器人实验展](app/src/data/lessons/lesson-10.ts) | 怎样让观众看懂并验证你的设计？ |
+| 09 | [米吴的 AI 草稿审查](app/src/data/lessons/lesson-09.ts) | 纸上的程序什么时候停？ |
+| 10 | [原子小象实验展](app/src/data/lessons/lesson-10.ts) | 怎样让观众看懂并验证你的设计？ |
 
 ## 开发和验证
 
@@ -61,4 +85,4 @@ python3 docs/pilots/lesson-01/test_signals.py  # 模拟检查两版程序的调�
 
 ## 许可
 
-项目代码和 Python 示例采用 [MIT 许可证](LICENSE)。教案、讲义、任务卡、插图和其他非代码内容保留权利，具体范围见[使用说明](NOTICE.md)。
+项目代码和 Python 示例采用 [MIT 许可证](LICENSE)。角色、教案、插画、漫画、AI 合成配音和视频等内容保留权利。使用范围见[使用说明](NOTICE.md)。

@@ -2,14 +2,14 @@ import { expect, test } from "@playwright/test";
 
 test("学生可以完成一课并在刷新后保留进度", async ({ page }) => {
   await page.goto("./#/");
-  await expect(page.getByRole("heading", { name: "机器人实验室", exact: true })).toBeVisible();
-  await expect.poll(() => page.getByRole("img", { name: "一辆双轮机器人沿实验路线行驶" })
+  await expect(page.getByRole("heading", { name: "米吴科学冒险", exact: true })).toBeVisible();
+  await expect.poll(() => page.getByRole("img", { name: "米吴和原子小象在实验台旁观察 EV3" })
     .evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await page.getByRole("link", { name: "查看课程目录" }).click();
   await expect(page).toHaveURL(/#\/lessons/);
 
   await page.getByRole("link", { name: /第1课/ }).first().click();
-  await expect(page.getByRole("heading", { name: "机器人的秘密信号" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "原子小象的秘密信号" })).toBeVisible();
   await page.getByRole("button", { name: "标记为已完成" }).click();
   await expect(page.getByRole("button", { name: "已完成本课" })).toBeVisible();
 
@@ -23,21 +23,22 @@ test("学生可以完成一课并在刷新后保留进度", async ({ page }) => 
 test("课程资源请求不返回 404", async ({ page }) => {
   const missingAssets = [];
   page.on("response", (response) => {
-    if (response.status() === 404 && /\.(?:svg|webp|jpg|png|mp3)$/.test(response.url())) missingAssets.push(response.url());
+    if (response.status() === 404 && /\.(?:webp|jpg|png|mp3)$/.test(response.url())) missingAssets.push(response.url());
   });
   await page.goto("./#/lessons/1");
   await page.locator("img").last().scrollIntoViewIfNeeded();
   await expect.poll(() => missingAssets).toEqual([]);
 });
 
-test("首页可以直接进入第一节试课并获取完整任务资料", { tag: "@desktop-launcher" }, async ({ page, request }) => {
+test("首页可以直接进入米吴试课并获取完整任务资料", { tag: "@desktop-launcher" }, async ({ page, request }) => {
   await page.goto("./#/");
   await page.getByRole("link", { name: "开始第 1 课" }).click();
   await expect(page).toHaveURL(/#\/lessons\/1$/);
-  await expect(page.getByRole("region", { name: "亲子实验任务" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "米吴的实验任务" })).toBeVisible();
   await expect(page.getByRole("link", { name: "下载 A4 任务卡" })).toBeHidden();
-  const lessonResources = page.locator("details").filter({ hasText: "讲解和任务资料" });
-  await lessonResources.getByText("讲解和任务资料", { exact: true }).click();
+  const lessonResources = page.locator("details").filter({ hasText: "完整旁白和任务资料" });
+  await lessonResources.getByText("完整旁白和任务资料", { exact: true }).click();
+  await expect(lessonResources.getByRole("button", { name: "播放课程音频" })).toBeVisible();
   for (const [label, signature] of [
     ["下载 A4 任务卡", "%PDF-"],
     ["下载 A 版程序", "#!/usr/bin/env pybricks-micropython"],
@@ -54,18 +55,24 @@ test("首页可以直接进入第一节试课并获取完整任务资料", { tag
 test("电脑和投影可走完六幕，预测、换卡并用新动作卡练习", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto("./#/lessons/1");
-  const experiment = page.getByRole("region", { name: "亲子实验任务" });
-  const opening = experiment.getByRole("figure", { name: "开场图解" });
+  const experiment = page.getByRole("region", { name: "米吴的实验任务" });
+  const opening = experiment.getByRole("figure", { name: "开场漫画" });
   const advance = experiment.getByRole("button", { name: "下一幕" });
   const progress = experiment.getByRole("progressbar", { name: "课件幕数" });
   await expect(opening).toBeInViewport({ ratio: 1 });
   await expect(experiment.getByRole("button", { name: "开始实验" })).toBeInViewport({ ratio: 1 });
 
+  const openingAudio = opening.locator("audio");
+  const openingClip = await openingAudio.elementHandle();
+  await expect(openingAudio).toHaveJSProperty("paused", true);
+  await opening.getByRole("button", { name: "听米吴说" }).click();
+  await expect(openingAudio).toHaveJSProperty("paused", false);
   await experiment.getByRole("button", { name: "全屏演示" }).click();
   await expect(experiment.getByRole("button", { name: "退出全屏" })).toBeVisible();
   await page.keyboard.press("ArrowRight");
   await expect(progress).toHaveAttribute("aria-valuenow", "2");
   await expect(opening).toBeHidden();
+  await expect.poll(() => openingClip.evaluate((audio) => audio.paused)).toBe(true);
   await expect(experiment.getByRole("heading", { name: "先猜，再看 A" })).toBeFocused();
 
   const playA = experiment.getByRole("button", { name: "播放 A 信号" });
@@ -94,7 +101,10 @@ test("电脑和投影可走完六幕，预测、换卡并用新动作卡练习",
   await expect(comparisonB).toHaveText(["嘀声响"]);
   await advance.click();
 
-  await expect(experiment.getByRole("figure", { name: "暗号任务图解" })).toContainText("你来定暗号，我来猜！");
+  const ending = experiment.getByRole("figure", { name: "暗号任务漫画" });
+  await expect(ending.locator("audio")).toHaveJSProperty("paused", true);
+  await ending.getByRole("button", { name: "听暗号任务" }).click();
+  await expect(ending.locator("audio")).toHaveJSProperty("paused", false);
   await experiment.getByRole("button", { name: "模拟发送 A" }).click();
   const received = experiment.getByRole("list", { name: "接收员看到的信号" }).getByRole("listitem");
   await expect(received).toHaveText(["灯亮", "嘀声响", "显示 OK"]);
@@ -115,8 +125,8 @@ test("电脑和投影可走完六幕，预测、换卡并用新动作卡练习",
 
   await page.emulateMedia({ media: "print" });
   await expect(progress).toBeHidden();
-  await expect(page.getByRole("region", { name: "亲子实验任务" }).getByText(/帮我给两条秘密信号定个意思/)).toBeVisible();
-  await expect(page.getByText("我的信号实验记录")).toBeVisible();
+  await expect(page.getByRole("region", { name: "米吴的实验任务" }).getByText(/帮我给两条秘密信号定个意思/)).toBeVisible();
+  await expect(page.getByText("米吴的信号实验记录")).toBeVisible();
   await expect(page.getByRole("heading", { name: "完整代码 · A 版" })).toBeVisible();
 });
 
@@ -124,8 +134,8 @@ test("窄屏可触摸翻页，且不出现横向滚动", async ({ browser, baseU
   const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   try {
     await page.goto("./#/lessons/1");
-    const experiment = page.getByRole("region", { name: "亲子实验任务" });
-    await expect(experiment.getByRole("figure", { name: "开场图解" })).toBeInViewport();
+    const experiment = page.getByRole("region", { name: "米吴的实验任务" });
+    await expect(experiment.getByRole("figure", { name: "开场漫画" })).toBeInViewport();
     await experiment.getByRole("button", { name: "开始实验" }).tap();
     await experiment.getByRole("button", { name: "我已举卡或口头猜过" }).tap();
     await experiment.getByRole("button", { name: "播放 A 信号" }).tap();
@@ -142,42 +152,31 @@ test("窄屏可触摸翻页，且不出现横向滚动", async ({ browser, baseU
   }
 });
 
-test("第一课可选择四段文字讲解，无语音也能阅读", async ({ page }) => {
-  await page.addInitScript(() => Object.defineProperty(window, "speechSynthesis", { value: undefined }));
+test("第一课旁白动画能选幕播放并显示中文字幕", async ({ page }) => {
   await page.goto("./#/lessons/1");
-  const panel = page.locator("details").filter({ hasText: "看分段讲解" });
-  await panel.getByText("看分段讲解", { exact: true }).click();
-  const current = panel.getByRole("article");
-  await expect(current).toContainText("两条消息");
-  await expect(panel.getByRole("list").getByRole("button")).toHaveCount(4);
+  const panel = page.locator("details").filter({ hasText: "看米吴旁白动画" });
+  const video = panel.locator("video");
+  await expect(video).toBeHidden();
+  await panel.getByText("看米吴旁白动画", { exact: true }).click();
+  await expect(video).toBeVisible();
+  await expect(video).toHaveJSProperty("paused", true);
+
+  await expect(panel.getByRole("button", { name: /收到两条消息/ })).toBeVisible();
+  await expect(panel.getByRole("button", { name: /给信号定暗号/ })).toBeVisible();
+  await expect(panel.getByRole("button", { name: /前往回声站/ })).toBeVisible();
   const demo = panel.getByRole("button", { name: /排好动作卡/ });
   await demo.click();
   await expect(demo).toHaveAttribute("aria-current", "step");
-  await expect(current).toContainText("A 版先亮灯，B 版先发声");
-  await expect(panel.getByRole("button", { name: "朗读这一段" })).toHaveCount(0);
-  await panel.getByText("看分段讲解", { exact: true }).click();
-  await expect(current).toBeHidden();
-});
+  await expect(video).toHaveJSProperty("paused", false);
+  await expect.poll(() => video.evaluate((element) => element.currentTime)).toBeGreaterThan(18.42);
+  await expect.poll(() => video.evaluate((element) => element.textTracks[0]?.cues?.length ?? 0)).toBe(17);
+  await expect.poll(() => video.evaluate((element) =>
+    Array.from(element.textTracks[0]?.cues ?? [], (cue) => (cue as VTTCue).text).join("\n"),
+  )).toContain("原子小象请我");
 
-test("只选本地中文语音，翻页后停止朗读", async ({ page }) => {
-  await page.addInitScript(() => {
-    const engine = Object.assign(new EventTarget(), {
-      getVoices: () => [{ lang: "zh-CN", localService: false }, { lang: "zh-CN", localService: true }],
-      speak: (reading: SpeechSynthesisUtterance) => {
-        if (reading.voice?.localService) document.title = reading.text;
-      },
-      cancel: () => { document.title = "已停止"; },
-    });
-    Object.defineProperty(window, "speechSynthesis", { value: engine });
-    Object.defineProperty(window, "SpeechSynthesisUtterance", {
-      value: class { constructor(public text: string) {} },
-    });
-  });
-  await page.goto("./#/lessons/1");
-  await page.getByRole("button", { name: "听讲解" }).click();
-  await expect(page).toHaveTitle(/两条都写着 OK/);
-  await page.getByRole("button", { name: "开始实验" }).click();
-  await expect(page).toHaveTitle("已停止");
+  await panel.getByText("看米吴旁白动画", { exact: true }).click();
+  await expect(video).toBeHidden();
+  await expect(video).toHaveJSProperty("paused", true);
 });
 
 test("未知 Hash 地址显示专用 404 页面", async ({ page }) => {

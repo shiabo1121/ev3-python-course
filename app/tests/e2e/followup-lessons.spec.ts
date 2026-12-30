@@ -30,15 +30,20 @@ for (const { id, change, task, transfer, evidence } of activities) {
   test(`第 ${id} 课完成预测、两轮对照、搭档任务、代码和课末挑战`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto(`./#/lessons/${id}`);
-    const deck = page.getByRole("region", { name: "亲子实验任务" });
+    const deck = page.getByRole("region", { name: "米吴的实验任务" });
     const start = deck.getByRole("button", { name: "开始实验" });
     const next = deck.getByRole("button", { name: "下一幕" });
     const previous = deck.getByRole("button", { name: "上一幕" });
-    const opening = deck.getByRole("figure", { name: "开场图解" });
+    const opening = deck.getByRole("figure", { name: "开场漫画" });
+    const openingAudio = deck.locator(`audio[src$="lesson${id}-comic-opening.mp3"]`);
+    const taskAudio = deck.locator(`audio[src$="lesson${id}-comic-task.mp3"]`);
     await expect(opening).toBeInViewport({ ratio: 1 });
     await expect(start).toBeInViewport({ ratio: 1 });
     await expect(deck.getByRole("progressbar", { name: "课件幕数" })).toHaveJSProperty("max", 6);
     await expect.poll(() => opening.getByRole("img").evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await expect(openingAudio).toHaveJSProperty("paused", true);
+    await opening.getByRole("button", { name: "听米吴说" }).click();
+    await expect(openingAudio).toHaveJSProperty("paused", false);
     await expect(page.locator("video")).toBeHidden();
     if (id === 3) {
       await deck.getByRole("button", { name: "全屏演示" }).click();
@@ -46,17 +51,22 @@ for (const { id, change, task, transfer, evidence } of activities) {
     } else {
       await start.click();
     }
+    await expect(openingAudio).toHaveJSProperty("paused", true);
     await expect(next).toBeDisabled();
 
     await observe(deck);
     await next.click();
     await observe(deck, change);
     await next.click();
-    const taskComic = deck.getByRole("figure", { name: "任务图解" });
+    const taskComic = deck.getByRole("figure", { name: "任务漫画" });
     await expect(taskComic).toBeVisible();
     await expect.poll(() => taskComic.getByRole("img").evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await expect(taskAudio).toHaveJSProperty("paused", true);
+    await taskComic.getByRole("button", { name: "听任务", exact: true }).click();
+    await expect(taskAudio).toHaveJSProperty("paused", false);
     await observe(deck, task);
     await next.click();
+    await expect(taskAudio).toHaveJSProperty("paused", true);
     const codeCard = deck.getByRole("button", { expanded: false }).first();
     await codeCard.click();
     await expect(deck.locator("code:visible").first()).toBeVisible();
@@ -74,23 +84,31 @@ for (const { id, change, task, transfer, evidence } of activities) {
     await expect(deck.getByText(evidence, { exact: false })).toBeVisible();
   });
 
-  test(`第 ${id} 课的四段讲解均可切换`, async ({ page }) => {
+  test(`第 ${id} 课的四段旁白均可跳转并加载字幕`, async ({ page }) => {
     await page.goto(`./#/lessons/${id}`);
-    const panel = page.locator("details").filter({ hasText: "看分段讲解" });
-    await panel.getByText("看分段讲解", { exact: true }).click();
+    const panel = page.locator("details").filter({ hasText: "看米吴旁白动画" });
+    const video = panel.locator("video");
+    await panel.getByText("看米吴旁白动画", { exact: true }).click();
     const chapters = panel.getByRole("list").getByRole("button");
     await expect(chapters).toHaveCount(4);
-    const paragraphs = new Set<string>();
+    let previousTime = -1;
     for (const chapter of await chapters.all()) {
       await chapter.click();
       await expect(chapter).toHaveAttribute("aria-current", "step");
-      const speech = panel.getByRole("article").locator("p");
-      await expect(speech).toBeVisible();
-      paragraphs.add(await speech.innerText());
+      await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeGreaterThan(previousTime);
+      previousTime = await video.evaluate((el) => el.currentTime);
     }
-    expect(paragraphs.size).toBe(4);
-    await panel.getByText("看分段讲解", { exact: true }).click();
-    await expect(panel.getByRole("article")).toBeHidden();
+    await expect.poll(() => video.evaluate((el) => el.textTracks[0]?.cues?.length ?? 0)).toBeGreaterThan(8);
+    if (id === 10) {
+      await expect(page.getByRole("heading", { name: "原子小象实验展", exact: true })).toBeVisible();
+      await expect.poll(() => video.evaluate((el) =>
+        Array.from(el.textTracks[0]?.cues ?? [], (cue) => (cue as VTTCue).text).join("\n"),
+      )).toContain("欢迎来到原子小象实验展！");
+    }
+    await video.evaluate((el) => { el.currentTime = el.duration - 0.3; });
+    await expect.poll(() => video.evaluate((el) => el.ended)).toBe(true);
+    await panel.getByText("看米吴旁白动画", { exact: true }).click();
+    await expect(video).toHaveJSProperty("paused", true);
   });
 }
 
@@ -98,7 +116,7 @@ test("草稿审查支持窄屏触摸、下载参考程序和打印讲义", async
   const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   try {
     await page.goto("./#/lessons/9");
-    const deck = page.getByRole("region", { name: "亲子实验任务" });
+    const deck = page.getByRole("region", { name: "米吴的实验任务" });
     await deck.getByRole("button", { name: "开始实验" }).tap();
     await expect(deck.locator("pre:visible")).toContainText("wait(500)");
     await deck.getByRole("button", { name: "发停止指令", exact: true }).tap();
@@ -106,7 +124,7 @@ test("草稿审查支持窄屏触摸、下载参考程序和打印讲义", async
     await deck.getByRole("button", { name: "看完整结果" }).tap();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
-    await page.getByText("讲解和任务资料", { exact: true }).click();
+    await page.getByText("完整旁白和任务资料", { exact: true }).click();
     const [download] = await Promise.all([
       page.waitForEvent("download"),
       page.getByRole("link", { name: "下载参考程序" }).click(),
@@ -134,7 +152,7 @@ test("课件资源加载失败后可以重试，切换课程从开场重新开�
   await page.unroute(failedAsset);
   await page.getByRole("button", { name: "重新加载课件" }).click();
 
-  const deck = page.getByRole("region", { name: "亲子实验任务" });
+  const deck = page.getByRole("region", { name: "米吴的实验任务" });
   const start = deck.getByRole("button", { name: "开始实验" });
   await start.click();
   await expect(deck.getByRole("heading", { name: "先给当前位置贴 0°" })).toBeVisible();

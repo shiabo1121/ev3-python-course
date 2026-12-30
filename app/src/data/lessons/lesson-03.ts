@@ -5,15 +5,17 @@ export const lesson03 = {
     title: "样本车去哪儿",
     subtitle: "正负数和毫秒 · 先猜车往哪边走",
     duration: "35分钟",
-    image: "images/lesson-03.svg",
-    images: ["images/lesson-03.svg"],
+    image: "images/miwu/lesson-03.webp",
+    images: ["images/miwu/lesson-03.webp"],
+    audio: "audio/lesson3-intro.mp3",
     experience: {
       opening: {
         title: "样本车等着出发",
         speech: "车轮这样转，车会去哪儿？",
         intro: "声音密码送到了。样本车已经到起点，先看看它的两个轮子。",
-        imageAlt: "双轮小车停在起点，车头标着前进方向。",
-        image: "images/lesson-03.svg",
+        imageAlt: "样本车停在起跑线。米吴和原子小象在围挡外观察。",
+        image: "images/miwu/lesson-03-comic-opening.webp",
+        audio: "audio/lesson3-comic-opening.mp3",
       },
       stages: [
         {
@@ -103,9 +105,10 @@ export const lesson03 = {
           ],
           discuss: "轮换角色。请搭档复述：「我只换了___，速度还一样，车在___时收到停止指令。」",
           comic: {
-            image: "images/lesson-03-task.svg",
-            imageAlt: "双轮小车旁有一把时间尺，比较两个等待时间。",
+            image: "images/miwu/lesson-03-comic-task.webp",
+            imageAlt: "米吴递来两张卡，原子小象和搭档在围挡外观察。",
             speech: "怎样让车早一点停？",
+            audio: "audio/lesson3-comic-task.mp3",
           },
         },
         {
@@ -148,11 +151,14 @@ export const lesson03 = {
       ],
       observation: "能根据本组方向卡预测两轮同号的运动方向，调整等待时间，并指出两行停止指令。实机请成人先架空核对端口和轮向，再在地面围挡区校准停车距离。",
       narration: {
+        video: "video/lesson3-narration-v2.mp4",
+        captions: "video/lesson3-narration-v2.zh.vtt",
+        poster: "images/miwu/lesson-03-narration-v2.webp",
         chapters: [
-          { stage: "导入", title: "样本车停在起点" },
-          { stage: "演示", title: "架空车轮看方向" },
-          { stage: "练习", title: "慢试一次并记下" },
-          { stage: "总结", title: "带方向卡去下个弯" },
+          { stage: "导入", title: "样本车停在起点", start: 0 },
+          { stage: "演示", title: "架空车轮看方向", start: 16.35 },
+          { stage: "练习", title: "慢试一次并记下", start: 35.45 },
+          { stage: "总结", title: "带方向卡去下个弯", start: 55.85 },
         ],
       },
     },
@@ -259,7 +265,7 @@ right.stop()
 # 不同电量、地面和装配会产生误差，请测量后再调整
 # 挑战2：尝试让小车走一个弧形（左轮和右轮的速度不一样）
 # 挑战3：尝试用 left.run(0) 或 right.run(0) 来看看会发生什么`,
-    diagramDescriptions: ["两位搭档在围挡外观察样本车。实际前进方向以装配和低速点动的结果为准。"],
+    diagramDescriptions: ["米吴和原子小象在围挡外观察样本车。实际前进方向以装配和低速点动的结果为准。"],
     tags: ["电机控制", "正负数", "运动控制"],
     hasAI: false
   } satisfies Lesson;

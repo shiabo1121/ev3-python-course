@@ -5,15 +5,17 @@ export const lesson05 = {
     title: "四次转弯回到起点",
     subtitle: "for 循环 · 把重复动作写成一组",
     duration: "35分钟",
-    image: "images/lesson-05.svg",
-    images: ["images/lesson-05.svg"],
+    image: "images/miwu/lesson-05.webp",
+    images: ["images/miwu/lesson-05.webp"],
+    audio: "audio/lesson5-intro.mp3",
     experience: {
       opening: {
         title: "两张卡绕一圈",
         speech: "两张动作卡，怎么绕一圈？",
-        intro: "地图绕一圈有四条边。老师只准备了两种动作卡，请你帮他排。",
-        imageAlt: "四条直边围成正方形，起点用圆点标出。",
-        image: "images/lesson-05.svg",
+        intro: "地图绕一圈有四条边。米吴只准备了两种动作卡，请你帮他排。",
+        imageAlt: "小车停在方形路线的角上。米吴手里有两张动作卡。",
+        image: "images/miwu/lesson-05-comic-opening.webp",
+        audio: "audio/lesson5-comic-opening.mp3",
       },
       stages: [
         {
@@ -104,9 +106,10 @@ export const lesson05 = {
           ],
           discuss: "让搭档圈住一组的两张卡，说出为什么要一起移动。",
           comic: {
-            image: "images/lesson-05-task.svg",
-            imageAlt: "三角形路线有三条直边和三个转弯。",
+            image: "images/miwu/lesson-05-comic-task.webp",
+            imageAlt: "米吴递出一张卡，原子小象在两组前进卡和转弯卡旁。",
             speech: "要少走一组，换哪张卡？",
+            audio: "audio/lesson5-comic-task.mp3",
           },
         },
         {
@@ -163,11 +166,14 @@ export const lesson05 = {
       ],
       observation: "能指出缩进内两项一起重复，并在新课末任务同时解释次数 3 和外转角 120°。真实路线须用第 4 课实测参数重新校准，并测起终点的偏差。",
       narration: {
+        video: "video/lesson5-narration-v2.mp4",
+        captions: "video/lesson5-narration-v2.zh.vtt",
+        poster: "images/miwu/lesson-05-narration-v2.webp",
         chapters: [
-          { stage: "导入", title: "准备绕方形路线" },
-          { stage: "演示", title: "一组含两个动作" },
-          { stage: "练习", title: "先试一组再试四组" },
-          { stage: "总结", title: "到起点比一比" },
+          { stage: "导入", title: "准备绕方形路线", start: 0 },
+          { stage: "演示", title: "一组含两个动作", start: 18.05 },
+          { stage: "练习", title: "先试一组再试四组", start: 36 },
+          { stage: "总结", title: "到起点比一比", start: 56.15 },
         ],
       },
     },
@@ -197,7 +203,7 @@ export const lesson05 = {
     },
     safetyChecklist: ["沿用第4课地面围挡区和本组转弯参数。", "首次运行只循环1次，确认单边动作后再改为完整边数。", "发现路线偏离安全区立即停止，不追赶移动中的机器人。"],
     realDeviceVerification: { status: "required", note: "多边形形状依赖轮胎打滑与参数校准，需实机确认并标注为近似图形。" },
-    introScript: `我把地图摊开了，原来是个正方形！取样前，队长请我们先绕练习区一圈，看看车还能不能回到起点。四条边、四个弯，你能帮我让车记住一组动作就够吗？`,
+    introScript: `我把地图摊开了，原来是个正方形！取样前，小象请我们先绕练习区一圈，看看车还能不能回到起点。四条边、四个弯，你能帮我让车记住一组动作就够吗？`,
     demoScript: `用卡片给我排一排。前进，再转弯，这就是一组动作。把这两条命令一起往右缩进，放到 for 循环里。range 里的数字，就是让整组动作重复几次。`,
     practiceScript: `拿出我们的转弯参数卡，请大人先确认围挡和低速设置。试好一组，再试四组。拿起点的胶带做标记，看看车最后离起点有多远。换了形状，转多少度得重新算。`,
     summaryScript: `指给我看，是哪两行一起重复？要是车停得有点歪，记下差了多少。现在该去取样了。可我看见两只机械臂都显示零度，姿势却不一样。零度到底从哪儿量起？`,
@@ -276,7 +282,7 @@ for i in range(SIDES):
 # 只改SIDES不会自动得到正确的正多边形
 # 挑战3：让机器人在每次循环开始时，发出一声"嘀"，
 #        并在屏幕上显示当前是第几条边 (i+1)。`,
-    diagramDescriptions: ["两位搭档沿围挡观察四条胶带边。机器人走出的形状可能因打滑和校准出现偏差。"],
+    diagramDescriptions: ["原子小象和米吴沿围挡观察四条胶带边。机器人走出的形状可能因打滑和校准出现偏差。"],
     tags: ["循环", "for循环", "range"],
     hasAI: false
   } satisfies Lesson;

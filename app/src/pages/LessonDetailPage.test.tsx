@@ -35,20 +35,20 @@ describe("LessonDetailPage 教师备课信息", () => {
   });
 });
 
-describe("LessonDetailPage 教师旁白", () => {
+describe("LessonDetailPage 米吴旁白", () => {
   it("第一课请孩子当实验搭档，并留下回声站的问题", () => {
     renderLesson(1);
 
-    expect(screen.getByText("两条都写着 OK。第一步也一样吗？")).toBeVisible();
-    const narration = screen.getByRole("region", { name: "教师旁白稿" });
-    expect(within(narration).getByText(/欢迎来实验室！.*你愿意当我的实验搭档/)).toBeInTheDocument();
+    expect(screen.getByText("听米吴说 · 原子小象的秘密信号")).toBeInTheDocument();
+    const narration = screen.getByRole("region", { name: "米吴旁白稿" });
+    expect(within(narration).getByText(/我是米吴！.*你愿意当我的实验搭档/)).toBeInTheDocument();
     expect(within(narration).getByText(/下一站是回声站.*只剩嘀声/)).toBeInTheDocument();
   });
 
   it("实验展揭晓第一课的谜题，再由孩子邀请下一位搭档", () => {
     renderLesson(10);
 
-    const narration = screen.getByRole("region", { name: "教师旁白稿" });
+    const narration = screen.getByRole("region", { name: "米吴旁白稿" });
     expect(within(narration).getByText(/第一站那两条结尾都是 OK 的消息/)).toBeInTheDocument();
     expect(within(narration).getByText(/轮到你发出邀请啦.*叫下一位搭档来破谜/)).toBeInTheDocument();
   });
@@ -58,8 +58,8 @@ describe("第 2 至第 10 课互动课件", () => {
   it.each([2, 3, 4, 5, 6, 7, 8, 9, 10])("第 %i 课提供开场和教师观察点", (id) => {
     renderLesson(id);
 
-    const deck = screen.getByRole("region", { name: "亲子实验任务" });
-    expect(within(deck).getByRole("figure", { name: "开场图解" })).toBeInTheDocument();
+    const deck = screen.getByRole("region", { name: "米吴的实验任务" });
+    expect(within(deck).getByRole("figure", { name: "开场漫画" })).toBeInTheDocument();
     expect(within(deck).getByRole("button", { name: "开始实验" })).toBeEnabled();
     expect(screen.getByText("互动课件观察点")).toBeInTheDocument();
   });

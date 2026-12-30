@@ -13,12 +13,14 @@ app/src/data/lessons/*.ts (renderable lesson records)
     ↓ aggregated by app/src/data/lessons.ts
 React routes and components
     ↓ Vite build
-static HTML, CSS, JavaScript, images and audio
+static HTML, CSS, JavaScript, images, audio, MP4 and WebVTT
 
-Optional MP3s can be generated separately. Set the lesson audio field to the resulting relative path before building.
-app/src/data/lessons/*.ts teacher scripts
-    ↓ generate-audio.mjs (Minimax speech-2.8-turbo TTS)
-app/public/audio/lessonN-intro.mp3
+app/src/data/lessons/*.ts comic dialogue and four teacher scripts
+    ↓ lesson-source.mjs reads string literals from TypeScript
+    ↓ generate-audio.mjs (MiniMax speech-2.8-turbo TTS)
+app/.generated/audio/ for review, app/public/audio/ with --write
+    ↓ edit video and check cue points against final audio
+app/public/video/ for MP4 and WebVTT
 
 browser localStorage ↔ useLessonProgress → progress UI
 lesson fullCode → safe parser-only preview → explanatory events
@@ -32,12 +34,13 @@ lesson fullCode → safe parser-only preview → explanatory events
 - The simulation preview parses a small instruction subset. It never evaluates Python or communicates with an EV3 device.
 - Lessons 2–10 define their opening, observations, code cards, and final task in the lesson's `experience` field. `LessonSlides` renders authored outcomes and synthesizes preset tones for lesson 2. Predictions, selections, and revealed results stay in React state while moving between slides in one lesson.
 - The production build emits one content-hashed JSON asset per interactive lesson. The course detail page loads the current lesson's asset on entry. Development reads the same authored records directly.
-- The optional narration player uses the lesson's MP4, WebVTT captions, poster, and chapter timestamps. When replacing narration, check chapter start times, the caption safe area, and the accompanying narration against the final track.
+- The narration player uses the lesson's MP4, WebVTT captions, poster, and chapter timestamps. When replacing narration, check chapter start times, the caption safe area, and the accompanying narration against the final track.
 - `localStorage` contains only completed lesson IDs and must remain backward compatible.
 
 ## Routes
 
 - `/`: course introduction.
+- `/making-of`: character reference sheets, comic prompts, voice previews and the lesson 2 narration player.
 - `/lessons`: lesson index and progress.
 - `/lessons/:id`: lesson detail for IDs 1–10.
 - Any other path: dedicated not-found page.

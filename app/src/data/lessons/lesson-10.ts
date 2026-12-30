@@ -2,18 +2,20 @@ import type { Lesson } from "../lesson-schema";
 
 export const lesson10 = {
     id: 10,
-    title: "机器人实验展",
+    title: "原子小象实验展",
     subtitle: "综合项目 · 选一件想展示的事，做给大家看",
     duration: "40分钟",
-    image: "images/lesson-10.svg",
-    images: ["images/lesson-10.svg"],
+    image: "images/miwu/lesson-10.webp",
+    images: ["images/miwu/lesson-10.webp"],
+    audio: "audio/lesson10-intro.mp3",
     experience: {
       opening: {
         title: "给观众留一道谜题",
         speech: "观众能找到哪条线索？",
-        intro: "实验展要开门了。请你给观众留一道能找到证据的小谜题。",
-        imageAlt: "展台上的机器人用灯光和声音发出信号。",
-        image: "images/lesson-10.svg",
+        intro: "实验展要开门了。米吴请你给观众留一道能找到证据的小谜题。",
+        imageAlt: "原子小象悬在实验展台旁，米吴请观众找线索。",
+        image: "images/miwu/lesson-10-comic-opening.webp",
+        audio: "audio/lesson10-comic-opening.mp3",
       },
       stages: [
         {
@@ -103,9 +105,10 @@ export const lesson10 = {
           ],
           discuss: "换一人当讲解员，复述问题和找到的证据，再给观众讲这一条线索。",
           comic: {
-            image: "images/lesson-10-task.svg",
-            imageAlt: "三张动作卡用来设计实验展的邀请信号。",
+            image: "images/miwu/lesson-10-comic-task.webp",
+            imageAlt: "米吴递给观众两张背面的动作卡，原子小象在展台观察。",
             speech: "请搭档指出第一条线索！",
+            audio: "audio/lesson10-comic-task.mp3",
           },
         },
         {
@@ -160,11 +163,14 @@ export const lesson10 = {
       ],
       observation: "小组说出预计结果与可观察证据，记录一次试验和改动，再让观众复述。教师须在展示场地对本组实际装配、场地与停止办法做最终验收。",
       narration: {
+        video: "video/lesson10-narration-v2.mp4",
+        captions: "video/lesson10-narration-v2.zh.vtt",
+        poster: "images/miwu/lesson-10-narration-v2.webp",
         chapters: [
-          { stage: "导入", title: "欢迎来到实验展" },
-          { stage: "演示", title: "选展台和验收证据" },
-          { stage: "练习", title: "单测、组合、验收" },
-          { stage: "总结", title: "先猜再说证据" },
+          { stage: "导入", title: "欢迎来到实验展", start: 0 },
+          { stage: "演示", title: "选展台和验收证据", start: 18.4 },
+          { stage: "练习", title: "单测、组合、验收", start: 33.95 },
+          { stage: "总结", title: "先猜再说证据", start: 50.55 },
         ],
       },
     },
@@ -195,7 +201,7 @@ export const lesson10 = {
     },
     safetyChecklist: ["项目必须从教师批准的三个基础模板开始，不做碰撞、追逐、喂食或无人看管任务。", "移动项目只在地面围挡区运行，禁止在桌面边缘测试。", "传感器和AI代码必须使用教师提供或批准的模板；最终展示前重新检查停止机制。"],
     realDeviceVerification: { status: "required", note: "最终项目必须由教师在展示场地完成实机验收；参考代码只提供起点。" },
-    introScript: `欢迎来到机器人实验展！记得第一站那两条结尾都是 OK 的消息吗？队长说，那是自己给实验搭档的第一道谜题。今天我想请你当小讲解员，也给来参观的人留一道谜题。`,
+    introScript: `欢迎来到原子小象实验展！记得第一站那两条结尾都是 OK 的消息吗？小象说，那是它给实验搭档的第一道谜题。今天我想请你当小讲解员，也给来参观的人留一道谜题。`,
     demoScript: `你可以选声光故事、地面巡逻，或者机械臂展示。我想先听你说，成功时观众会看到或听到什么？把答案记在纸上，一会儿用它检查你的作品。`,
     practiceScript: `我们轮流动手。先测一个会停下的动作，通过后再组合。有用到 AI 草稿，就拿出你上次的清单，审查并记下改动。请大人验收后，再请观众来。`,
     summaryScript: `先请观众猜，再演示给他们看。让他们指出哪一步帮他们找到了答案。谢谢你陪我把样本送到这里。现在轮到你发出邀请啦。你会用灯先亮，还是用声音先响，叫下一位搭档来破谜？`,
@@ -297,7 +303,7 @@ ev3.light.on(Color.YELLOW)
 # 挑战1：修改灯光、声音和屏幕提示
 # 挑战2：记录一次发现的问题和参数修改
 # 传感器拓展只能使用教师预装并实测的起步代码`,
-    diagramDescriptions: ["两位搭档邀请同伴看一个声光展品。每组展示前都由成人验收实机和安全边界。"],
+    diagramDescriptions: ["米吴和原子小象邀请同伴看一个声光展品。每组展示前都由成人验收实机和安全边界。"],
     tags: ["综合", "项目", "创意", "挑战"],
     hasAI: true
   } satisfies Lesson;

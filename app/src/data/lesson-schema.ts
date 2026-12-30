@@ -1,11 +1,8 @@
 export interface LessonNarration {
-  chapters: readonly { stage: string; title: string }[];
-  media?: {
-    video: string;
-    captions: string;
-    poster: string;
-    starts: readonly [number, number, number, number];
-  };
+  video: string;
+  captions: string;
+  poster: string;
+  chapters: readonly { stage: string; title: string; start: number }[];
 }
 
 export interface LessonEvidence {
@@ -45,7 +42,7 @@ export interface LessonComicPanel {
   image: string;
   imageAlt: string;
   speech: string;
-  audio?: string;
+  audio: string;
 }
 
 export interface LessonSoundStage {
@@ -81,7 +78,7 @@ export interface Lesson {
   duration: string;
   image: string;
   images: string[];
-  audio?: string;
+  audio: string;
   experience?: LessonExperience;
   experienceUrl?: string;
   objectives: {
@@ -148,7 +145,7 @@ export function assertLessons(value: unknown): asserts value is Lesson[] {
     requireValue(typeof lesson.title === "string" && lesson.title.trim(), `第 ${index + 1} 课缺少标题`);
     requireValue(typeof lesson.duration === "string" && /^\d+分钟$/.test(lesson.duration), `第 ${index + 1} 课时长格式错误`);
     requireValue(typeof lesson.image === "string" && assetPattern.test(lesson.image), `第 ${index + 1} 课主图路径错误`);
-    requireValue(lesson.audio === undefined || (typeof lesson.audio === "string" && /^audio\//.test(lesson.audio)), `第 ${index + 1} 课音频路径错误`);
+    requireValue(typeof lesson.audio === "string" && assetPattern.test(lesson.audio), `第 ${index + 1} 课音频路径错误`);
     const { experience, experienceUrl } = lesson;
     requireValue(index === 0 || experience || experienceUrl, `第 ${index + 1} 课缺少互动课件`);
     if (experience) {
@@ -161,14 +158,10 @@ export function assertLessons(value: unknown): asserts value is Lesson[] {
         return stage.guesses.length > 0 && stage.trials.length > 0 && stage.trials.every((trial) => trial.evidence.length > 0);
       }),
       `第 ${index + 1} 课缺少预测选项、观察结果或代码卡`);
-      const { chapters, media } = experience.narration;
-      requireValue(chapters.length === 4 && chapters.every((chapter) => chapter.title.trim() && chapter.stage.trim()),
-        `第 ${index + 1} 课旁白分段有误`);
-      if (media) {
-        requireValue(media.starts.length === 4 && media.starts[0] === 0 &&
-          media.starts.every((start, i) => i === 0 || start > media.starts[i - 1]),
-        `第 ${index + 1} 课视频时间点有误`);
-      }
+      const { chapters } = experience.narration;
+      requireValue(chapters.length === 4 && chapters[0].start === 0 &&
+        chapters.every((chapter, i) => chapter.title.trim() && (i === 0 || chapter.start > chapters[i - 1].start)),
+      `第 ${index + 1} 课旁白分段有误`);
     }
     requireValue(Array.isArray(lesson.images) && lesson.images.length > 0 && lesson.images.every((asset) => assetPattern.test(asset)), `第 ${index + 1} 课配图无效`);
     requireValue(Array.isArray(lesson.hardwareList) && lesson.hardwareList.length > 0, `第 ${index + 1} 课缺少硬件清单`);

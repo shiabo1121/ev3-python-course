@@ -18,7 +18,7 @@ describe("App 静态发布路由", () => {
 
     render(<App />);
 
-    expect((await screen.findAllByRole("heading", { name: "机器人的秘密信号" })).length).toBeGreaterThan(0);
+    expect((await screen.findAllByRole("heading", { name: "原子小象的秘密信号" })).length).toBeGreaterThan(0);
     expect(window.location.pathname).toBe("/ev3-python-course/");
     expect(window.location.hash).toBe("#/lessons/1");
   });

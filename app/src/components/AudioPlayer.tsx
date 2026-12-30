@@ -9,6 +9,7 @@ interface AudioPlayerProps {
 
 export default function AudioPlayer({ src, title = "课程讲解音频", compact = false }: AudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const [failed, setFailed] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -19,7 +20,12 @@ export default function AudioPlayer({ src, title = "课程讲解音频", compact
 
     const updateTime = () => setCurrentTime(audio.currentTime);
     const updateDuration = () => setDuration(audio.duration);
-    const onPlay = () => setIsPlaying(true);
+    const onPlay = () => {
+      document.querySelectorAll<HTMLMediaElement>("audio, video").forEach((item) => {
+        if (item !== audio && !item.paused) item.pause();
+      });
+      setIsPlaying(true);
+    };
     const onPause = () => setIsPlaying(false);
     const onEnded = () => setIsPlaying(false);
 
@@ -44,8 +50,10 @@ export default function AudioPlayer({ src, title = "课程讲解音频", compact
       audioRef.current.pause();
     } else {
       try {
+        setFailed(false);
         await audioRef.current.play();
       } catch {
+        setFailed(true);
         setIsPlaying(false);
       }
     }
@@ -70,6 +78,7 @@ export default function AudioPlayer({ src, title = "课程讲解音频", compact
           {isPlaying ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Volume2 className="h-4 w-4" aria-hidden="true" />}
           {isPlaying ? "暂停播放" : title}
         </button>
+        {failed && <p role="status" className="mt-2 text-sm">声音暂时播不出，请再试一次或读图下的对白。</p>}
       </div>
     );
   }
@@ -91,6 +100,7 @@ export default function AudioPlayer({ src, title = "课程讲解音频", compact
         <div className="flex items-center gap-2 mb-1">
           <Volume2 className="w-3.5 h-3.5 text-blue-400" />
           <span className="text-sm font-medium text-blue-700 truncate">{title}</span>
+          {failed && <span role="status" className="text-sm text-red-700">播放失败，请重试。</span>}
         </div>
 
         {/* Progress bar */}

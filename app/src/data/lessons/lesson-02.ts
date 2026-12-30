@@ -5,15 +5,17 @@ export const lesson02 = {
     title: "回声站的声音密码",
     subtitle: "参数 · 找到控制音高和长短的两个数字",
     duration: "35分钟",
-    image: "images/lesson-02.svg",
-    images: ["images/lesson-02.svg"],
+    image: "images/miwu/lesson-02.webp",
+    images: ["images/miwu/lesson-02.webp"],
+    audio: "audio/lesson2-intro.mp3",
     experience: {
       opening: {
         title: "回声站看不见灯",
         speech: "声音更高，就一定响得更久吗？",
-        intro: "队长看不见灯，只听得到嘀声。帮老师找出声音密码里的线索。",
-        imageAlt: "扬声器旁有两列波形，比较声音的高低和长短。",
-        image: "images/lesson-02.svg",
+        intro: "小象看不见灯，只听得到嘀声。帮米吴找出声音密码里的线索。",
+        imageAlt: "回声站里，原子小象在木挡板旁听声音。米吴在桌上的 EV3 旁提问。",
+        image: "images/miwu/lesson-02-comic-opening.webp",
+        audio: "audio/lesson2-comic-opening.mp3",
       },
       stages: [
         {
@@ -35,14 +37,15 @@ export const lesson02 = {
         },
         {
           kind: "sound",
-          title: "给队长发暗号",
+          title: "给小象发暗号",
           task: "两人轮流。发信员先猜、换一张卡；接收员背过屏幕，听完说哪儿变了。",
           baseline: [587, 300],
           choices: [[784], [700]],
           comic: {
-            image: "images/lesson-02-task.svg",
-            imageAlt: "比较 500 毫秒和 900 毫秒两个时间条的长度。",
+            image: "images/miwu/lesson-02-comic-task.webp",
+            imageAlt: "米吴递来两张卡，原子小象闭着眼睛听。",
             speech: "怎样把这声嘀拉长，音高还一样？",
+            audio: "audio/lesson2-comic-task.mp3",
           },
           goal: { duration: 700, success: "原来的音响得更久了。请接收员说说他听到的证据。", hint: "请接收员说出听到的变化。再换一张卡，试试保留原来的音。" },
           discuss: "换角色，再发一次。发信员说自己改了哪个数字，接收员说自己听到了什么。",
@@ -69,11 +72,14 @@ export const lesson02 = {
       ],
       observation: "记录第一次预测、换卡是否需要提醒和搭档听到的原话。重点看孩子能否从 659、350 独立换成 659、1000，并指出哪个数字保持不变。课前用 EV3 核对舒适音量、音高、时长及连续蜂鸣节奏。",
       narration: {
+        video: "video/lesson2-narration-v2.mp4",
+        captions: "video/lesson2-narration-v2.zh.vtt",
+        poster: "images/miwu/lesson-02-narration-v2.webp",
         chapters: [
-          { stage: "导入", title: "队长侧耳找信号" },
-          { stage: "演示", title: "两次只换一张卡" },
-          { stage: "练习", title: "请搭档背屏听" },
-          { stage: "总结", title: "让样本车准备出发" },
+          { stage: "导入", title: "小象侧耳找信号", start: 0 },
+          { stage: "演示", title: "两次只换一张卡", start: 19.7 },
+          { stage: "练习", title: "请搭档背屏听", start: 40.3 },
+          { stage: "总结", title: "让样本车准备出发", start: 56.7 },
         ],
       },
     },
@@ -104,10 +110,10 @@ export const lesson02 = {
     },
     safetyChecklist: ["先把EV3音量调到舒适水平，避免贴近扬声器聆听。", "本课不连接驱动电机，EV3主机保持平放。"],
     realDeviceVerification: { status: "required", note: "需实机确认频率、时长和连续蜂鸣的节奏表现。" },
-    introScript: `实验搭档，你来了！在回声站，队长看不见我们的灯。我得告诉队长，样本车准备出发了。你能帮我用嘀声编个密码吗？先猜猜，声音更高，就一定响得更久吗？`,
+    introScript: `实验搭档，你来了！在回声站，小象看不见我们的灯。我得告诉它，样本车准备出发了。你能帮我用嘀声编个密码吗？先猜猜，声音更高，就一定响得更久吗？`,
     demoScript: `听我放两组声音。第一组响得一样久，只比哪个音更高。第二组的音一样高，只比哪个响得更久。代码里，第一个数字是频率，单位是赫兹。第二个数字是时长，单位是毫秒。`,
     practiceScript: `请大人先试好舒服的音量。我们先用模板奏一小段《小星星》，再来编你的短密码。每次只改一个数字。请搭档闭眼猜，你改的是音高，还是时长？`,
-    summaryScript: `把你听到的区别告诉我，我就知道怎么发出出发信号了。队长在起点等我们的样本车呢。可我在代码里填一个正数，车就一定会向前吗？`,
+    summaryScript: `把你听到的区别告诉我，我就知道怎么发出出发信号了。小象在起点等我们的样本车呢。可我在代码里填一个正数，车就一定会向前吗？`,
     studentHandout: {
       taskGoal: "帮我给回声站编一个声音密码。一次只改一个数字，让搭档听出音高或时长的变化。",
       syntaxPoints: [
@@ -170,7 +176,7 @@ ev3.speaker.beep(523, 1000) # Do (拖长音)
 # 挑战1：尝试用关键字参数重写上面的代码
 # 挑战2：修改 duration 参数，让机器人的歌声变慢或变快
 # 挑战3：尝试用不同的频率组合，创作一句你自己的"机器人旋律"`,
-    diagramDescriptions: ["两位搭档在回声站比较两声蜂鸣。音高和时长以程序与实机听到的效果为准。"],
+    diagramDescriptions: ["米吴和原子小象在回声站比较两声蜂鸣。音高和时长以程序与实机听到的效果为准。"],
     tags: ["参数", "音乐", "函数参数"],
     hasAI: false
   } satisfies Lesson;

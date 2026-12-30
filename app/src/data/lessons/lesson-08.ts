@@ -5,15 +5,17 @@ export const lesson08 = {
     title: "骰子决定的机械舞",
     subtitle: "随机与分支 · 掷出数字，就选对应动作",
     duration: "35分钟",
-    image: "images/lesson-08.svg",
-    images: ["images/lesson-08.svg"],
+    image: "images/miwu/lesson-08.webp",
+    images: ["images/miwu/lesson-08.webp"],
+    audio: "audio/lesson8-intro.mp3",
     experience: {
       opening: {
         title: "拿出骰子",
         speech: "两次都抽到二，会怎样？",
-        intro: "队长的骰子会给出数字。一起给展台的机械臂排舞步。",
-        imageAlt: "骰子和机械臂，点数决定下一步动作。",
-        image: "images/lesson-08.svg",
+        intro: "小象的骰子会给出数字。一起给展台的机械臂排舞步。",
+        imageAlt: "米吴拿着两张背面朝外的数字卡，原子小象看向展台。",
+        image: "images/miwu/lesson-08-comic-opening.webp",
+        audio: "audio/lesson8-comic-opening.mp3",
       },
       stages: [
         {
@@ -87,9 +89,10 @@ export const lesson08 = {
           ],
           discuss: "请搭档只给出数字和读到的那一行，另一人说明为什么其他行不用做。",
           comic: {
-            image: "images/lesson-08-task.svg",
-            imageAlt: "三张骰子卡片分别画着一点、两点和三点。",
+            image: "images/miwu/lesson-08-comic-task.webp",
+            imageAlt: "米吴把卡递给搭档。原子小象在三行灯色规则旁观察。",
             speech: "照规则，这轮亮哪盏灯？",
+            audio: "audio/lesson8-comic-task.mp3",
           },
         },
         {
@@ -123,11 +126,14 @@ export const lesson08 = {
       ],
       observation: "能跟着给定数字逐条查找分支，说明随机可重复，并在新表中选对数字。成人需检查实机的每个舞步、安静音量、活动范围和六轮上限，小车全程留在原地。",
       narration: {
+        video: "video/lesson8-narration-v2.mp4",
+        captions: "video/lesson8-narration-v2.zh.vtt",
+        poster: "images/miwu/lesson-08-narration-v2.webp",
         chapters: [
-          { stage: "导入", title: "展前的一颗骰子" },
-          { stage: "演示", title: "抽到数字走一条规则" },
-          { stage: "练习", title: "给表演定轮数" },
-          { stage: "总结", title: "请搭档再抽一次" },
+          { stage: "导入", title: "展前的一颗骰子", start: 0 },
+          { stage: "演示", title: "抽到数字走一条规则", start: 13.4 },
+          { stage: "练习", title: "给表演定轮数", start: 31.4 },
+          { stage: "总结", title: "请搭档再抽一次", start: 47.1 },
         ],
       },
     },
@@ -157,10 +163,10 @@ export const lesson08 = {
     },
     safetyChecklist: ["舞蹈只使用声光和机械臂，不在循环中加入小车移动。", "循环次数最多6次，每次运行前确认停止方法。", "机械臂沿用第6课已经实机批准的角度和速度。"],
     realDeviceVerification: { status: "required", note: "需确认有限循环、各分支机械臂方向和停止操作在实机上安全。" },
-    introScript: `原来这颗骰子是队长为实验展准备的。我想给观众排一段猜不到顺序的机械舞。你来当我的编舞搭档吗？如果两次都抽到二，会跳哪一步？`,
+    introScript: `原来这颗骰子是小象为实验展准备的。我想给观众排一段猜不到顺序的机械舞。你来当我的编舞搭档吗？如果两次都抽到二，会跳哪一步？`,
     demoScript: `我让程序在一、二、三里随机抽一个数。咱们给每个数字配一个动作。用 if 先问是不是一，用 elif 再问是不是二。最后把第三种动作放进 else。`,
     practiceScript: `先拿数字卡考考我，再请大人确认角度和速度。我们按模板只抽六次，让机器人到点停下。表演时小车待在原地，本课禁止在循环中加入小车移动。`,
-    summaryScript: `请搭档再抽一个数。你看一眼规则，猜猜它对应哪个动作。下一场要安排巡逻车。队长递来一张 AI 写的草稿，你能在纸上找到车什么时候停吗？`,
+    summaryScript: `请搭档再抽一个数。你看一眼规则，猜猜它对应哪个动作。下一场要安排巡逻车。小象递来一张 AI 写的草稿，你能在纸上找到车什么时候停吗？`,
     studentHandout: {
       taskGoal: "帮我给三个数字配上声光或机械臂舞步，看看同一个数字会选什么，并让表演按规定次数停下。",
       syntaxPoints: [
@@ -251,7 +257,7 @@ for dance in range(6):
 # 挑战2：增加一个只含声、光或批准机械臂动作的静态舞步
 # 挑战3：检查循环次数、分支完整性和安全参数
 # 本课禁止在循环中加入小车移动`,
-    diagramDescriptions: ["掷骰子，按点数选择动作。机械臂固定在安全测试区，实机只执行批准过的有限次动作。"],
+    diagramDescriptions: ["原子小象看米吴掷骰子。机械臂固定在安全测试区，实机只执行批准过的有限次动作。"],
     tags: ["随机数", "条件判断", "if-else"],
     hasAI: false
   } satisfies Lesson;

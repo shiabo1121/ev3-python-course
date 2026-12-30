@@ -17,6 +17,7 @@
     "test:e2e": "pnpm --dir app test:e2e",
     "check": "pnpm --dir app check",
     "check:all": "pnpm check && pnpm test:e2e",
-    "generate:audio": "pnpm --dir app generate:audio"
+    "generate:audio": "pnpm --dir app generate:audio",
+    "design:voice": "pnpm --dir app design:voice"
   }
 }

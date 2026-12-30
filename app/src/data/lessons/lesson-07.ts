@@ -5,15 +5,17 @@ export const lesson07 = {
     title: "把样本送到实验室",
     subtitle: "函数 · 分开测试，再把动作接起来",
     duration: "35分钟",
-    image: "images/lesson-07.svg",
-    images: ["images/lesson-07.svg"],
+    image: "images/miwu/lesson-07.webp",
+    images: ["images/miwu/lesson-07.webp"],
+    audio: "audio/lesson7-intro.mp3",
     experience: {
       opening: {
         title: "泡沫样本在哪儿",
         speech: "车到了，样本去哪儿了？",
         intro: "出发前先排一次搬运卡。看看车和泡沫样本能不能一起到。",
-        imageAlt: "样本车载着泡沫样本箱，前方的小旗标出了交付点。",
-        image: "images/lesson-07.svg",
+        imageAlt: "车到了交付区，泡沫块还在取样区。",
+        image: "images/miwu/lesson-07-comic-opening.webp",
+        audio: "audio/lesson7-comic-opening.mp3",
       },
       stages: [
         {
@@ -99,9 +101,10 @@ export const lesson07 = {
           ],
           discuss: "换角色。观察员指出哪一步让样本跟上了车，操作员只复演这一张卡。",
           comic: {
-            image: "images/lesson-07-task.svg",
-            imageAlt: "三个动作格依次表示取起、移动和放下。",
+            image: "images/miwu/lesson-07-comic-task.webp",
+            imageAlt: "米吴递上动作卡。原子小象观察取样区和交付区，记录板靠在左侧围挡边。",
             speech: "搭档漏做了哪一步？",
+            audio: "audio/lesson7-comic-task.mp3",
           },
         },
         {
@@ -139,11 +142,14 @@ export const lesson07 = {
       ],
       observation: "能区分定义和调用，按顺序调用已验证的动作，并通过单独测试定位一个交付问题。实机需成人分开确认夹具和轻泡沫样本，再验收组合路线。",
       narration: {
+        video: "video/lesson7-narration-v2.mp4",
+        captions: "video/lesson7-narration-v2.zh.vtt",
+        poster: "images/miwu/lesson-07-narration-v2.webp",
         chapters: [
-          { stage: "导入", title: "泡沫样本准备出发" },
-          { stage: "演示", title: "定义和调用动作" },
-          { stage: "练习", title: "逐个测，再接起来" },
-          { stage: "总结", title: "告诉搭档重试哪一步" },
+          { stage: "导入", title: "泡沫样本准备出发", start: 0 },
+          { stage: "演示", title: "定义和调用动作", start: 13.2 },
+          { stage: "练习", title: "逐个测，再接起来", start: 32.55 },
+          { stage: "总结", title: "告诉搭档重试哪一步", start: 50.65 },
         ],
       },
     },
@@ -176,7 +182,7 @@ export const lesson07 = {
     introScript: `出发前，我拿出了三张搬运工动作卡。咱们总算可以把泡沫样本送到实验室了！如果车走到了，样本却没送到，你会先找哪一步的问题？`,
     demoScript: `先帮我在路线图上标出取样区和交付区。我给三个短动作各起一个名字。用 def 定义函数，就像把动作写在卡片背面。写出函数名和括号，才是请机器人照着卡片做一次。`,
     practiceScript: `请大人先检查围挡、夹具和轻泡沫样本，准备好停止程序。你来负责逐个验证。低速试前进，再单独试取样和放下。动作都通过检查后，我们再按顺序连起来。`,
-    summaryScript: `挑一个问题，告诉我单独重试哪个动作，就能找到线索。泡沫样本送到后，队长在旁边留了一颗骰子。咦，骰子上的数字，怎么能让机械臂选舞步？`,
+    summaryScript: `挑一个问题，告诉我单独重试哪个动作，就能找到线索。泡沫样本送到后，小象在旁边留了一颗骰子。咦，骰子上的数字，怎么能让机械臂选舞步？`,
     studentHandout: {
       taskGoal: "帮我送这块轻泡沫样本。把前进、取样、放下各写成一个函数，逐个验证后再组合。",
       syntaxPoints: [
@@ -281,7 +287,7 @@ ev3.speaker.beep(1000, 500)
 # 挑战1：定义一个新函数 turn_left()
 # 挑战2：定义一个新函数 go_backward()
 # 挑战3：设计一个更复杂的搬运路线`,
-    diagramDescriptions: ["两位搭档在围挡外观察样本车搬运轻泡沫。测试前确认夹具和可停止的安全范围。"],
+    diagramDescriptions: ["米吴和原子小象在围挡外观察样本车搬运轻泡沫。测试前确认夹具和可停止的安全范围。"],
     tags: ["函数", "def", "模块化", "机械臂"],
     hasAI: false
   } satisfies Lesson;

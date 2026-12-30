@@ -58,8 +58,8 @@ try {
   assertIncludes(lessonList, "我的学习进度", "课程列表进度");
 
   const home = renderRoute(HomePage, "/", "/");
-  assertIncludes(home, "机器人实验室", "首页");
-  assertIncludes(home, 'src="images/hero.svg"', "首页主图");
+  assertIncludes(home, "米吴科学冒险", "首页");
+  assertIncludes(home, 'src="images/miwu/hero.webp"', "首页主图");
 
   console.log("页面冒烟测试通过：首页、课程列表、第 6/7/9 课及非法课程路由渲染正确。");
 } finally {

@@ -5,15 +5,17 @@ export const lesson06 = {
     title: "机械臂的角度刻度",
     subtitle: "基准与目标控制 · 先定起点，再量转角",
     duration: "35分钟",
-    image: "images/lesson-06.svg",
-    images: ["images/lesson-06.svg"],
+    image: "images/miwu/lesson-06.webp",
+    images: ["images/miwu/lesson-06.webp"],
+    audio: "audio/lesson6-intro.mp3",
     experience: {
       opening: {
         title: "从哪儿量起",
         speech: "零度从哪里量起？",
-        intro: "取样区的机械臂上有角度读数。先帮老师认出它从哪儿开始量。",
-        imageAlt: "机械臂的角度刻度从水平基准线开始。",
-        image: "images/lesson-06.svg",
+        intro: "取样区的机械臂上有角度读数。先帮米吴认出它从哪儿开始量。",
+        imageAlt: "原子小象和米吴看着机械臂和纸上的角度刻度。",
+        image: "images/miwu/lesson-06-comic-opening.webp",
+        audio: "audio/lesson6-comic-opening.mp3",
       },
       stages: [
         {
@@ -79,9 +81,10 @@ export const lesson06 = {
           ],
           discuss: "请搭档指给你看，指针的位置和贴上的数字分别变了什么。",
           comic: {
-            image: "images/lesson-06-task.svg",
-            imageAlt: "机械臂的指针在两条角度线之间移动。",
+            image: "images/miwu/lesson-06-comic-task.webp",
+            imageAlt: "米吴拿着两张操作卡，原子小象在机械臂旁观察。",
             speech: "怎样回到刚才的姿势？",
+            audio: "audio/lesson6-comic-task.mp3",
           },
         },
         {
@@ -123,11 +126,14 @@ export const lesson06 = {
       ],
       observation: "孩子应能通过两个同为 0° 的读数指出零位与目标的差别。示意刻度是电机轴读数。成人须在实机核对基准、活动范围、齿轮间隙、保持力和停止办法。",
       narration: {
+        video: "video/lesson6-narration-v2.mp4",
+        captions: "video/lesson6-narration-v2.zh.vtt",
+        poster: "images/miwu/lesson-06-narration-v2.webp",
         chapters: [
-          { stage: "导入", title: "给机械臂找零点" },
-          { stage: "演示", title: "认好基准再转" },
-          { stage: "练习", title: "画一画，再核对" },
-          { stage: "总结", title: "指给搭档看零点" },
+          { stage: "导入", title: "给机械臂找零点", start: 0 },
+          { stage: "演示", title: "认好基准再转", start: 15.5 },
+          { stage: "练习", title: "画一画，再核对", start: 34.75 },
+          { stage: "总结", title: "指给搭档看零点", start: 52.2 },
         ],
       },
     },
@@ -230,7 +236,7 @@ ev3.speaker.beep(400, 200)
 # 挑战1：让机械臂运动到30度，停顿1秒，再运动到45度
 # 挑战2：在老师批准后，让机械臂在0度、30度、45度之间运动2次
 # 挑战3：结合声光效果。抬起时亮绿灯并发出高音；放下时亮红灯并发出低音`,
-    diagramDescriptions: ["观察单关节机械臂时，请远离齿轮。零点、最大角度和速度由教师实测确认。"],
+    diagramDescriptions: ["米吴和原子小象在离开齿轮的位置观察单关节机械臂。零点、最大角度和速度由教师实测确认。"],
     tags: ["机械臂", "精确控制", "安全"],
     hasAI: false
   } satisfies Lesson;

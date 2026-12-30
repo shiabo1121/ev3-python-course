@@ -7,20 +7,20 @@ export default function HomePage() {
     <div className="bg-[#fffaf0]">
       <section className="relative isolate overflow-hidden bg-[#172444] text-white">
         <img
-          src="images/hero.svg"
-          alt="一辆双轮机器人沿实验路线行驶"
+          src="images/miwu/hero.webp"
+          alt="米吴和原子小象在实验台旁观察 EV3"
           className="absolute inset-0 h-full w-full object-cover object-[72%_48%] max-md:relative max-md:h-60 max-md:object-[85%_42%]"
           fetchPriority="high"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#172444] via-[#172444]/75 to-transparent to-[82%] max-md:hidden" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#172444] via-[#172444]/60 to-transparent to-[75%] max-md:hidden" />
         <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-7 md:px-10 md:py-24 lg:py-28">
           <div className="max-w-xl">
             <p className="mb-4 text-sm font-bold tracking-wide text-amber-200">EV3 · Python 亲子实验课</p>
             <h1 className="text-4xl font-black leading-tight tracking-tight md:text-6xl">
-              机器人实验室
+              米吴科学冒险
             </h1>
             <p className="mt-5 max-w-md text-base leading-relaxed text-slate-100 md:text-lg">
-              和搭档一起做十个机器人实验。先猜结果，再用自己的代码试一试。
+              “两条都写着 OK。第一步也一样吗？” 和米吴、原子小象一起，解开十个机器人实验里的谜题。
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
