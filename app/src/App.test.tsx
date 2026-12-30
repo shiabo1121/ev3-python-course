@@ -12,13 +12,16 @@ afterEach(() => {
   window.history.replaceState(null, "", "/");
 });
 
+// The first lazy route import may exceed Testing Library's 1 s default on a cold CI worker.
+const lazyRoute = { timeout: 4000 };
+
 describe("App 静态发布路由", () => {
   it("从子目录 Hash 地址直接进入课程详情", async () => {
     window.history.replaceState(null, "", "/ev3-python-course/#/lessons/1");
 
     render(<App />);
 
-    expect((await screen.findAllByRole("heading", { name: "原子小象的秘密信号" })).length).toBeGreaterThan(0);
+    expect((await screen.findAllByRole("heading", { level: 1, name: "原子小象的秘密信号" }, lazyRoute)).length).toBeGreaterThan(0);
     expect(window.location.pathname).toBe("/ev3-python-course/");
     expect(window.location.hash).toBe("#/lessons/1");
   });
@@ -28,7 +31,7 @@ describe("App 静态发布路由", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(await screen.findByRole("link", { name: "查看课程目录" }));
+    await user.click(await screen.findByRole("link", { name: "查看课程目录" }, lazyRoute));
 
     expect(window.location.pathname).toBe("/ev3-python-course/");
     expect(window.location.hash).toBe("#/lessons");

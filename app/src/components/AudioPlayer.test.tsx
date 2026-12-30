@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import AudioPlayer from "./AudioPlayer";
 
@@ -8,6 +8,7 @@ describe("AudioPlayer", () => {
     render(<AudioPlayer src="audio/missing.mp3" />);
 
     fireEvent.click(screen.getByRole("button", { name: "播放课程音频" }));
-    await waitFor(() => expect(screen.getByRole("button", { name: "播放课程音频" })).toBeInTheDocument());
+    expect(await screen.findByRole("status")).toHaveTextContent("播放失败，请重试。");
+    expect(screen.getByRole("button", { name: "播放课程音频" })).toBeInTheDocument();
   });
 });
