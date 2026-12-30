@@ -141,7 +141,7 @@ export default function LessonDetailPage() {
 
       <div key={lesson.id} className="mx-auto max-w-6xl px-4 pb-8 pt-2 sm:px-6 lg:px-8">
         <header className="mb-8 hidden border-b-2 border-gray-900 pb-4 print:block">
-          <p className="text-sm text-gray-500">米吴科学冒险 · 第{lesson.id}课</p>
+          <p className="text-sm text-gray-500">米吴科学冒险 · 第{lesson.id}课 · 仅限非商业用途</p>
           <h1 className="mt-1 text-3xl font-bold text-gray-950">{lesson.title}</h1>
           <p className="mt-1 text-gray-600">{lesson.subtitle} · {lesson.duration}</p>
         </header>

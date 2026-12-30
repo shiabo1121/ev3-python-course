@@ -40,7 +40,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="border-t border-white/15 pt-5 text-xs text-slate-300">米吴主题家庭学习改编 · 角色配音由 AI 合成</p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-white/15 pt-5 text-sm">
+          <p>米吴主题家庭学习改编 · 角色配音由 AI 合成</p>
+          <a href="https://github.com/shiabo1121/ev3-python-course/blob/main/NOTICE.md" className="py-2 font-bold text-amber-200 underline underline-offset-4">仅限非商业用途</a>
+          <a href="https://github.com/shiabo1121/ev3-python-course/issues/new?template=rights.md" className="py-2 underline underline-offset-4">如有侵权，请联系我删除</a>
+        </div>
       </div>
     </footer>
   );

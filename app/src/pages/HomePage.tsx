@@ -40,7 +40,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-10 md:px-10 md:py-16" aria-labelledby="missions-title">
+      <aside aria-labelledby="story-title" className="border-b border-amber-100 bg-white text-[#172444]">
+        <div className="mx-auto grid max-w-7xl gap-3 px-5 py-6 md:grid-cols-[auto_1fr] md:gap-10 md:px-10 md:py-8">
+          <div className="border-l-4 border-[#ffcb57] pl-4">
+            <p className="mb-1 text-sm font-bold text-amber-800">写给家长</p>
+            <h2 id="story-title" className="text-xl font-black">为什么请米吴来教编程？</h2>
+          </div>
+          <div className="space-y-2 leading-7">
+            <p>我女儿特别喜欢米吴的科学漫画，每出一本都要买。我想教她编程，可之前做的课她不太喜欢。我就想，要是米吴遇到了难题，请她来帮忙呢？</p>
+            <p>我们已经一起上了两节课，她对两节课都很感兴趣。我把课件和源码分享出来，希望你也能从孩子的兴趣出发。{" "}
+              <Link to="/making-of" className="inline-block font-bold text-blue-800 underline underline-offset-4">给孩子换个主角</Link>
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <section className="mx-auto max-w-7xl px-5 py-10 md:px-10 md:py-12" aria-labelledby="missions-title">
         <h2 id="missions-title" className="mb-6 text-2xl font-black text-[#172444] md:mb-8 md:text-4xl">实验任务</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {lessons.map((lesson) => (

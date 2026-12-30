@@ -43,3 +43,18 @@ test("创作手记在手机菜单可达，命令和图片不撑宽页面", async
   await expect(page.getByRole("link", { name: "完整制作指南" })).toHaveAttribute("href", /MAKING-OF\.md$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
+
+test("家长可以从课程缘起找到角色改编示例和权利反馈入口", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("./#/");
+  const story = page.getByRole("complementary", { name: "为什么请米吴来教编程？" });
+  await expect(story).toContainText("每出一本都要买");
+  await expect(story).toContainText("她对两节课都很感兴趣");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await story.getByRole("link", { name: "给孩子换个主角" }).click();
+  await expect(page).toHaveURL(/#\/making-of$/);
+  await expect(page.getByRole("link", { name: "看第 1 课改编示例" })).toHaveAttribute("href", /MAKING-OF\.md#给孩子换个主角$/);
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByRole("link", { name: "仅限非商业用途" })).toHaveAttribute("href", /\/main\/NOTICE\.md$/);
+  await expect(footer.getByRole("link", { name: "如有侵权，请联系我删除" })).toHaveAttribute("href", "https://github.com/shiabo1121/ev3-python-course/issues/new?template=rights.md");
+});

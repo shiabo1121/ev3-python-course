@@ -1,21 +1,16 @@
-MIT License
+米吴科学冒险 · EV3 Python 亲子实验课
+非商业使用许可 / Noncommercial use only
 
 Copyright (c) 2026 shiabo1121
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+本许可适用于本版本中作者有权许可的源代码、脚本、Python 示例、文档及课程内容。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+作者允许任何人出于非商业目的免费使用、复制、修改和分享上述内容，包括家庭学习、公益教学和按孩子的兴趣改编课程。分享原件或改编版本时，请保留版权声明、本许可和随附的权利说明。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+本许可不允许将上述内容或其改编版本用于商业目的，包括出售课件、用于收费培训、打包进付费产品或用于商业推广。
+
+第三方软件、角色形象、商标、插画和声音等权利仍归相应权利人。本许可不授予作者无权转授的任何权利。第三方软件按其各自的许可使用。
+
+本许可不改变此前版本已经授予的许可。请参阅同一版本的 NOTICE.md 了解使用范围和联系方式。
+
+本项目按现状提供，不作任何担保。使用真实机器人前请由成人核对设备和安全条件。

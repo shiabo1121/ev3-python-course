@@ -64,6 +64,12 @@ export default function MakingOfPage() {
       </header>
 
       <div className="mx-auto max-w-6xl space-y-12 px-5 pt-10 md:px-10">
+        <aside className="rounded-xl border-l-4 border-amber-400 bg-white p-5 leading-7">
+          <h2 className="text-xl font-black">给孩子换个主角</h2>
+          <p className="mt-2">孩子喜欢太空？一起画只小兔宇航员，让它请孩子给月球基地发暗号。保留声光实验，先改两句对白试试。请用原创或获授权的角色和声音。{" "}
+            <a href={guide + "#给孩子换个主角"} target="_blank" rel="noopener noreferrer" className="font-bold text-blue-800 underline">看第 1 课改编示例</a>
+          </p>
+        </aside>
         <section>
           <h2 className="text-2xl font-black md:text-3xl">01 先画一张角色三视图</h2>
           <p className="mt-3 leading-7">在 ImageGen 中分别画出两个角色。选定造型后，把这两张图作为下一格的参考。每次只改场景、表情和动作。</p>
