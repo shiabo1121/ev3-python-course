@@ -10,6 +10,8 @@
 
 ## 课前准备
 
+第一次使用真机，请成人提前按[中文开发环境与烧录指南](../../EV3-SETUP.md)准备系统卡，完成 USB 连接和静音测试。主机显示 `READY` 并能用返回键停止后，再试两条信号。准备设备的时间另计。
+
 1. [打印一张任务卡](./task-card.pdf)并剪下底部的动作卡。备一支笔，她也可以指卡或口述，由家长代记。
 2. 将充好电的 EV3 平放在桌面中央，拔掉电机，给 mini-USB 线留出余量。提前准备好 EV3 MicroPython v2.0 的 microSD 卡，并在 VS Code 中装好 EV3 MicroPython 扩展、配置 USB 连接。 [安装指南](https://pybricks.com/ev3-micropython/startinstall.html) · [下载与运行指南](https://pybricks.com/ev3-micropython/startrun.html)
 3. 用扩展创建 `secret-signal-a` 和 `secret-signal-b` 两个项目，分别将[程序 A](./signal-a/main.py)和[程序 B](./signal-b/main.py)放入对应目录，替换扩展生成的 `main.py`。课前打开两个项目，分别用 `F5` 下载并运行两次，熟悉切换窗口及停止方式。将这里的原始文件留作恢复用。

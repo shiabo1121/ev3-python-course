@@ -98,6 +98,7 @@ const lessonNine = lessons.find((lesson) => lesson.id === 9)?.source ?? "";
 const lessonOne = lessons.find((lesson) => lesson.id === 1)?.source ?? "";
 const pilotFiles = [
   ["task-card.pdf", "task-card.pdf"],
+  ["ready/main.py", "ready.py"],
   ["signal-a/main.py", "signal-a.py"],
   ["signal-b/main.py", "signal-b.py"],
 ];

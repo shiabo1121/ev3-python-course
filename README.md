@@ -8,7 +8,7 @@
 
 跟着米吴从第一条声光信号出发，去回声站、开样本车、控制机械臂，最后邀请搭档参加原子小象实验展。这是面向小学低年级孩子、家长和老师的 10 节中文 LEGO MINDSTORMS EV3 与 Pybricks MicroPython 实验课。仓库随附 **20 格有声漫画、30 段配音、10 部四幕旁白视频和中文字幕**。
 
-[先听米吴提问](app/public/audio/lesson1-comic-opening.mp3) · [观看第 1 课旁白视频](app/public/video/lesson1-narration.mp4) · [角色、漫画与声音制作教程](docs/design/MAKING-OF.md)
+[EV3 开发环境与系统烧录](docs/EV3-SETUP.md) · [先听米吴提问](app/public/audio/lesson1-comic-opening.mp3) · [观看第 1 课旁白视频](app/public/video/lesson1-narration.mp4) · [角色、漫画与声音制作教程](docs/design/MAKING-OF.md)
 
 ## 米吴是怎样走进漫画的？
 
@@ -24,6 +24,16 @@
 1. **定角色。** 对照[米吴三视图](app/public/images/miwu/miwu-turnaround.png)和[原子小象三视图](app/public/images/miwu/elephant-turnaround.png)，保持服装、耳饰和小象的外形一致。
 2. **画两格。** [制作教程](docs/design/MAKING-OF.md)用回声站示范构图、气泡和局部修图。[逐课分镜](docs/design/PROMPTS.md)列出第 3 至第 10 课的场景和对白。
 3. **做配音。** 用文字设计新音色、选择系统音色或接入已获授权的复刻音色。先听两句对白，再合成完整旁白，最后按录音校准四幕字幕。见[音色与配音工具](app/README.md)。
+
+## 第一次使用 EV3 真机
+
+[跟着中文教程配好开发环境，烧录系统卡，运行第一个程序](docs/EV3-SETUP.md)。只使用网页或纸卡可以直接跳到试课。只给 EV3 编程也无需安装网站依赖。
+
+1. **准备系统卡。** 成人先备份 4–32 GB microSDHC 卡。从 [LEGO Education](https://education.lego.com/en-us/product-resources/mindstorms-ev3/teacher-resources/python-for-ev3/) 下载 EV3 MicroPython v2.0 镜像，用 [Etcher](https://etcher.io/) 核对设备名和容量后写入。**所选磁盘会被清空。**
+2. **启动和连接。** 在 EV3 关机时插卡，开机等绿灯和系统菜单。用 [VS Code](https://code.visualstudio.com/download) 的 [LEGO 扩展](https://marketplace.visualstudio.com/items?itemName=lego-education.ev3-micropython) 新建独立项目，通过 Mini-USB 连接主机。
+3. **先做静音测试。** 将 [ready.py](app/public/pilot/ready.py) 的内容替换到新项目的 `main.py`，按 F5。看到 EV3 屏幕显示 `READY` 约 5 秒，再试第 1 课。日常换程序无需重烧，完全关机后取卡再开机就能回到原厂系统。[Pybricks 官方操作图解](https://pybricks.com/install/mindstorms-ev3/using-the-brick/)
+
+[打印一页 A4 真机准备清单](docs/ev3-setup-checklist.pdf)，附静音自检代码和教程二维码。
 
 ## 先试 15 分钟
 
@@ -44,7 +54,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开 [http://localhost:3000](http://localhost:3000)，选择「开始第 1 课」。用 `Ctrl+C` 停止服务。运行课程无需账号、API 密钥或额外媒体包。
+打开 [http://localhost:3000](http://localhost:3000)，选择「开始第 1 课」。准备使用 EV3 时，打开[真机准备](http://localhost:3000/#/ev3-setup)逐项核对或打印清单。用 `Ctrl+C` 停止服务。运行课程无需账号、API 密钥或额外媒体包。
 
 首次安装好 Node.js 和 pnpm 后，也可以直接运行 `pnpm start`。Windows 可双击 `start.bat`，macOS 可运行 `sh start.sh` 或双击 `start.command`。启动器会在依赖缺失或平台不匹配时按锁文件安装依赖并打开浏览器。
 

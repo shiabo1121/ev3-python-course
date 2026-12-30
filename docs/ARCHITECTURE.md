@@ -40,6 +40,7 @@ lesson fullCode → safe parser-only preview → explanatory events
 ## Routes
 
 - `/`: course introduction.
+- `/ev3-setup`: printable manual checklist for the EV3 MicroPython v2.0 system card and USB connection. Its checkboxes are local to the page. The printed page shows the text of `docs/pilots/lesson-01/ready/main.py`. Validation checks that the `pilot/ready.py` download matches this source. After editing the checklist, open a fresh page and print it to `docs/ev3-setup-checklist.pdf` with A4 paper and browser headers off. The QR code points to the public guide on GitHub.
 - `/making-of`: character reference sheets, comic prompts, voice previews and the lesson 2 narration player.
 - `/lessons`: lesson index and progress.
 - `/lessons/:id`: lesson detail for IDs 1–10.

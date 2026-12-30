@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { BookOpen, FlaskConical, Home, Menu, Palette, X } from "lucide-react";
+import { BookOpen, Cpu, FlaskConical, Home, Menu, Palette, X } from "lucide-react";
 import { useState } from "react";
 
 export default function Navbar() {
@@ -9,6 +9,7 @@ export default function Navbar() {
   const navItems = [
     { path: "/", label: "首页", icon: Home },
     { path: "/lessons", label: "课程目录", icon: BookOpen },
+    { path: "/ev3-setup", label: "真机准备", icon: Cpu },
     { path: "/making-of", label: "创作手记", icon: Palette },
   ];
 

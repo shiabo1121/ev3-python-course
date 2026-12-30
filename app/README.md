@@ -7,6 +7,8 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
+运行课件后打开[真机准备](http://localhost:3000/#/ev3-setup)，可以下载静音测试程序并打印清单。[EV3 环境搭建与烧录指南](../docs/EV3-SETUP.md)也可单独阅读。
+
 进入[创作手记](http://localhost:3000/#/making-of)，看两张角色三视图、复制漫画提示词、对照试听短句和完整旁白。制作流程与案例见[米吴和原子小象的有声漫画是怎样做出来的？](../docs/design/MAKING-OF.md)。
 
 ## 音色和配音

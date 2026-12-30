@@ -126,6 +126,11 @@ export default function LessonDetailPage() {
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-950">
             第{lesson.id}课 <Clock className="ml-1 h-3.5 w-3.5" aria-hidden="true" /> {lesson.duration}
           </span>
+          {isFirstLesson && (
+            <Link to="/ev3-setup" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-blue-800 underline underline-offset-4">
+              <Cpu className="h-4 w-4" aria-hidden="true" /> 真机准备与系统烧录
+            </Link>
+          )}
           {lesson.hasAI && (
             <span className="rounded-full bg-purple-100 px-3 py-1 text-sm font-semibold text-purple-900">
               {lesson.isAIFocus ? "AI专题课" : "含AI内容"}

@@ -1,0 +1,29 @@
+.ev3-setup {
+  @apply bg-[#fffaf0] text-[#172444] print:bg-white;
+}
+
+.setup-step {
+  @apply break-inside-avoid rounded-2xl border border-amber-100 bg-white px-5 pb-2 pt-5 print:border-0 print:p-0;
+}
+
+.setup-step:has(input:checked) {
+  @apply border-teal-400 bg-teal-50 print:bg-white;
+}
+
+.setup-resources {
+  @apply flex flex-wrap gap-2;
+}
+
+.setup-resources a {
+  @apply inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-blue-50 px-3 text-sm font-semibold text-blue-900 hover:bg-blue-100;
+}
+
+@media print {
+  .ev3-setup {
+    font-size: 10pt;
+  }
+
+  .ev3-setup .print-hide {
+    display: none;
+  }
+}

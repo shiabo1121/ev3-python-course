@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 const HomePage = lazy(() => import("@/pages/HomePage"));
 const LessonListPage = lazy(() => import("@/pages/LessonListPage"));
 const LessonDetailPage = lazy(() => import("@/pages/LessonDetailPage"));
+const Ev3SetupPage = lazy(() => import("@/pages/Ev3SetupPage"));
 const MakingOfPage = lazy(() => import("@/pages/MakingOfPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 
@@ -43,6 +44,7 @@ function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/lessons" element={<LessonListPage />} />
               <Route path="/lessons/:id" element={<LessonDetailPage />} />
+              <Route path="/ev3-setup" element={<Ev3SetupPage />} />
               <Route path="/making-of" element={<MakingOfPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
