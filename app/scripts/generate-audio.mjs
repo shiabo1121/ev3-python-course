@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { parseLesson } from "./lesson-source.mjs";
-import { appRoot, decodeAudio, loadVoiceConfig, requestSpeech } from "./minimax.mjs";
+import { appRoot, loadVoiceConfig, speak } from "./minimax.mjs";
 
 const { values } = parseArgs({ options: {
   lesson: { type: "string" },
@@ -34,7 +34,7 @@ async function main() {
   const jobs = lessons.flatMap(jobsFor);
   for (const { file, text } of jobs) {
     if (!/^audio\/lesson([1-9]|10)-(intro|comic-(opening|ending|task))\.mp3$/.test(file) ||
-        !text?.trim() || text.length > 10000) throw new Error("请检查课程音频文件名和台词长度");
+        !text?.trim() || text.length >= 10000) throw new Error("请检查课程音频文件名和台词长度");
   }
   if (new Set(jobs.map((job) => job.file)).size !== jobs.length) throw new Error("音频文件名重复");
   if (values["dry-run"]) {
@@ -48,19 +48,7 @@ async function main() {
   fs.mkdirSync(path.join(base, "audio"), { recursive: true });
   for (const { file, text } of jobs) {
     console.log("合成", file);
-    const result = await requestSpeech(process.env.MINIMAX_API_URL || "https://api.minimax.cn/v1/t2a_v2", {
-      model: "speech-2.8-turbo",
-      text,
-      stream: false,
-      voice_setting: {
-        voice_id: process.env.MINIMAX_VOICE_ID || "male-qn-qingse",
-        speed: 0.95, vol: 1, pitch: 0, emotion: "happy",
-      },
-      audio_setting: { sample_rate: 32000, bitrate: 128000, format: "mp3", channel: 1 },
-      output_format: "hex",
-      language_boost: "Chinese",
-    });
-    const clip = decodeAudio(result.data?.audio);
+    const clip = await speak(text);
     const dest = path.join(base, file);
     const temp = `${dest}.${process.pid}.tmp`;
     try {

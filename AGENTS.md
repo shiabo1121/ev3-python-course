@@ -4,6 +4,10 @@
 
 This repository contains a Chinese EV3 and Pybricks Python course website for second-grade pupils. Changes must remain technically accurate, age-appropriate, safe around physical robots, and easy for teachers to review.
 
+## Creating another course
+
+For a new subject or a different lesson count, start with [AI-COURSE.md](AI-COURSE.md) and work in a separate course directory. The portable format in `authoring/` is independent of the ten original lessons. Keep the EV3 site intact. Start with offline checks. Do not submit credentials or personal recordings. Report any missing media, pending reviews and untested activities.
+
 ## Project map
 
 - `report.md`: curriculum design source and canonical lesson-title reference.

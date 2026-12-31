@@ -38,3 +38,19 @@ export function decodeAudio(hex) {
   }
   return bytes;
 }
+
+export async function speak(text) {
+  const result = await requestSpeech(process.env.MINIMAX_API_URL || "https://api.minimax.cn/v1/t2a_v2", {
+    model: "speech-2.8-turbo",
+    text,
+    stream: false,
+    voice_setting: {
+      voice_id: process.env.MINIMAX_VOICE_ID || "male-qn-qingse",
+      speed: 0.95, vol: 1, pitch: 0, emotion: "happy",
+    },
+    audio_setting: { sample_rate: 32000, bitrate: 128000, format: "mp3", channel: 1 },
+    output_format: "hex",
+    language_boost: "Chinese",
+  });
+  return decodeAudio(result.data?.audio);
+}

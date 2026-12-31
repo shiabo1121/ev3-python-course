@@ -43,6 +43,18 @@
 2. **画两格。** [制作教程](docs/design/MAKING-OF.md)用回声站示范构图、气泡和局部修图。[逐课分镜](docs/design/PROMPTS.md)列出第 3 至第 10 课的场景和对白。
 3. **做配音。** 用文字设计新音色、选择系统音色或接入已获授权的复刻音色。先听两句对白，再合成完整旁白，最后按录音校准四幕字幕。见[音色与配音工具](app/README.md)。
 
+## 想让 AI 帮你做一套自己的课？
+
+从[可直接复制的制课指令](AI-COURSE.md)开始。告诉 AI 孩子喜欢什么、每次能学多久、最后希望孩子独立完成什么。可以改编原来的十节 EV3 课，也可以用独立模板做另一门课。
+
+[《月兔邮局》](authoring/example/course.json)用三节 15 分钟的数学课示范。孩子先接一条邮票带，再试着给重复的图形分组，最后当一回找错的邮递员。在项目根目录执行下面一行，打开 `authoring/example/preview/index.html` 就能做题和打印。家长教案与媒体清单也在同一目录。样课是文字互动版，无需密钥。
+
+```sh
+node authoring/course.mjs build authoring/example
+```
+
+[填写需求](authoring/BRIEF.md) · [编写逐课教案](authoring/LESSONS.md) · [设计音色与合成配音](authoring/VOICE.md) · [制作漫画、视频和字幕](authoring/MEDIA.md) · [验收与交接](authoring/REVIEW.md)
+
 ## 第一次使用 EV3 真机
 
 [跟着中文教程配好开发环境，烧录系统卡，运行第一个程序](docs/EV3-SETUP.md)。只使用网页或纸卡可以直接跳到试课。只给 EV3 编程也无需安装网站依赖。

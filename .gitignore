@@ -33,3 +33,7 @@ Thumbs.db
 *.wav
 *.m4a
 /米吴声音提取/
+
+# Generated portable course previews and personal drafts
+/authoring/example/preview/
+/my-course/
